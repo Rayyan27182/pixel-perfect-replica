@@ -29,7 +29,7 @@ const reasons = [
 
 function Index() {
   const featured = pcs.filter((p) => p.bestseller).slice(0, 4);
-  const recent = [pcs[16], pcs[15], pcs[19]];
+  const recent = [pcs[16], pcs[15], pcs[19]].filter((p): p is (typeof pcs)[number] => !!p);
   return (
     <>
       <section className="relative -mt-16 flex min-h-[92vh] items-end overflow-hidden">

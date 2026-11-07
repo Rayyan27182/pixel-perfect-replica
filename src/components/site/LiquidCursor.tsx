@@ -34,11 +34,13 @@ export function LiquidCursor() {
 
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
-      pts[0].x += (mouse.x - pts[0].x) * 0.35;
-      pts[0].y += (mouse.y - pts[0].y) * 0.35;
+      const h0 = pts[0]!;
+      h0.x += (mouse.x - h0.x) * 0.35;
+      h0.y += (mouse.y - h0.y) * 0.35;
       for (let i = 1; i < N; i++) {
-        pts[i].x += (pts[i - 1].x - pts[i].x) * 0.38;
-        pts[i].y += (pts[i - 1].y - pts[i].y) * 0.38;
+        const a = pts[i]!, b = pts[i - 1]!;
+        a.x += (b.x - a.x) * 0.38;
+        a.y += (b.y - a.y) * 0.38;
       }
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -48,12 +50,12 @@ export function LiquidCursor() {
         ctx.globalAlpha = t * 0.45;
         ctx.lineWidth = t * 16;
         ctx.beginPath();
-        ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
-        ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.moveTo(pts[i - 1]!.x, pts[i - 1]!.y);
+        ctx.lineTo(pts[i]!.x, pts[i]!.y);
         ctx.stroke();
       }
       for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i];
+        const r = ripples[i]!;
         r.r += 1.6; r.a *= 0.94;
         ctx.globalAlpha = r.a;
         ctx.lineWidth = 1.2;

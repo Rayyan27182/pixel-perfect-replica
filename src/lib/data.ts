@@ -16,10 +16,10 @@ export interface PC {
   specs: { cpu: string; gpu: string; ram: string; storage: string; cooling: string; psu: string; case: string };
   benchmarks: { game: string; res: string; fps: number }[];
   delivery: string;
-  bestseller?: boolean;
+  bestseller: boolean;
 }
 
-const imgs = [pcWhite, pcWater, pcHero];
+const imgs: string[] = [pcWhite, pcWater, pcHero];
 
 type Raw = [string, Tier, number, string, string, string, string, string, string, number, boolean?];
 const raw: Raw[] = [
@@ -52,9 +52,9 @@ export const pcs: PC[] = raw.map(([name, tier, price, cpu, gpu, ram, storage, co
   name,
   tier,
   price,
-  image: imgs[i % 3],
+  image: imgs[i % 3]!,
   tagline,
-  bestseller: raw[i][10],
+  bestseller: raw[i]?.[10] ?? false,
   specs: {
     cpu,
     gpu,

@@ -72,11 +72,11 @@ export function Footer() {
           <p className="flex items-center gap-2 font-display text-lg font-bold"><Droplets className="h-5 w-5 text-primary" /> {BRAND}</p>
           <p className="mt-3 text-sm text-muted-foreground">Honest pricing. Transparent builds. A personal experience from first visit to long after delivery.</p>
         </div>
-        {[
-          { h: "Shop", l: [["/prebuilt", "Prebuilt PCs"], ["/components", "Components"], ["/custom-orders", "Custom Orders"]] },
+        {([
+          { h: "Shop", l:  [["/prebuilt", "Prebuilt PCs"], ["/components", "Components"], ["/custom-orders", "Custom Orders"]] },
           { h: "Services", l: [["/consultation", "Setup Consultation"], ["/contact", "Special Orders"], ["/contact", "Product Support"]] },
           { h: "Company", l: [["/about", "About Us"], ["/reviews", "Reviews"], ["/faqs", "FAQs"]] },
-        ].map((col) => (
+        ] as { h: string; l: [string, string][] }[]).map((col) => (
           <div key={col.h}>
             <p className="text-sm font-semibold">{col.h}</p>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
