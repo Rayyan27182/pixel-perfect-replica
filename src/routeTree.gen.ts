@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BasketRouteImport } from './routes/basket'
+import { Route as ConsultationRouteImport } from './routes/consultation'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CustomOrdersRouteImport } from './routes/custom-orders'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as ComponentsIndexRouteImport } from './routes/components.index'
+import { Route as ComponentsIdRouteImport } from './routes/components.$id'
+import { Route as PrebuiltIndexRouteImport } from './routes/prebuilt.index'
+import { Route as PrebuiltIdRouteImport } from './routes/prebuilt.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BasketRoute = BasketRouteImport.update({
+  id: '/basket',
+  path: '/basket',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultationRoute = ConsultationRouteImport.update({
+  id: '/consultation',
+  path: '/consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomOrdersRoute = CustomOrdersRouteImport.update({
+  id: '/custom-orders',
+  path: '/custom-orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
+  id: '/components/',
+  path: '/components/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsIdRoute = ComponentsIdRouteImport.update({
+  id: '/components/$id',
+  path: '/components/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrebuiltIndexRoute = PrebuiltIndexRouteImport.update({
+  id: '/prebuilt/',
+  path: '/prebuilt/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrebuiltIdRoute = PrebuiltIdRouteImport.update({
+  id: '/prebuilt/$id',
+  path: '/prebuilt/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/basket': typeof BasketRoute
+  '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
+  '/custom-orders': typeof CustomOrdersRoute
+  '/faqs': typeof FaqsRoute
+  '/reviews': typeof ReviewsRoute
+  '/components/$id': typeof ComponentsIdRoute
+  '/prebuilt/$id': typeof PrebuiltIdRoute
+  '/components/': typeof ComponentsIndexRoute
+  '/prebuilt/': typeof PrebuiltIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/basket': typeof BasketRoute
+  '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
+  '/custom-orders': typeof CustomOrdersRoute
+  '/faqs': typeof FaqsRoute
+  '/reviews': typeof ReviewsRoute
+  '/components/$id': typeof ComponentsIdRoute
+  '/prebuilt/$id': typeof PrebuiltIdRoute
+  '/components': typeof ComponentsIndexRoute
+  '/prebuilt': typeof PrebuiltIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/basket': typeof BasketRoute
+  '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
+  '/custom-orders': typeof CustomOrdersRoute
+  '/faqs': typeof FaqsRoute
+  '/reviews': typeof ReviewsRoute
+  '/components/$id': typeof ComponentsIdRoute
+  '/prebuilt/$id': typeof PrebuiltIdRoute
+  '/components/': typeof ComponentsIndexRoute
+  '/prebuilt/': typeof PrebuiltIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/basket'
+    | '/consultation'
+    | '/contact'
+    | '/custom-orders'
+    | '/faqs'
+    | '/reviews'
+    | '/components/$id'
+    | '/prebuilt/$id'
+    | '/components/'
+    | '/prebuilt/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/basket'
+    | '/consultation'
+    | '/contact'
+    | '/custom-orders'
+    | '/faqs'
+    | '/reviews'
+    | '/components/$id'
+    | '/prebuilt/$id'
+    | '/components'
+    | '/prebuilt'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/basket'
+    | '/consultation'
+    | '/contact'
+    | '/custom-orders'
+    | '/faqs'
+    | '/reviews'
+    | '/components/$id'
+    | '/prebuilt/$id'
+    | '/components/'
+    | '/prebuilt/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BasketRoute: typeof BasketRoute
+  ConsultationRoute: typeof ConsultationRoute
+  ContactRoute: typeof ContactRoute
+  CustomOrdersRoute: typeof CustomOrdersRoute
+  FaqsRoute: typeof FaqsRoute
+  ReviewsRoute: typeof ReviewsRoute
+  ComponentsIdRoute: typeof ComponentsIdRoute
+  PrebuiltIdRoute: typeof PrebuiltIdRoute
+  ComponentsIndexRoute: typeof ComponentsIndexRoute
+  PrebuiltIndexRoute: typeof PrebuiltIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/basket': {
+      id: '/basket'
+      path: '/basket'
+      fullPath: '/basket'
+      preLoaderRoute: typeof BasketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultation': {
+      id: '/consultation'
+      path: '/consultation'
+      fullPath: '/consultation'
+      preLoaderRoute: typeof ConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custom-orders': {
+      id: '/custom-orders'
+      path: '/custom-orders'
+      fullPath: '/custom-orders'
+      preLoaderRoute: typeof CustomOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/': {
+      id: '/components/'
+      path: '/components'
+      fullPath: '/components/'
+      preLoaderRoute: typeof ComponentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/$id': {
+      id: '/components/$id'
+      path: '/components/$id'
+      fullPath: '/components/$id'
+      preLoaderRoute: typeof ComponentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prebuilt/': {
+      id: '/prebuilt/'
+      path: '/prebuilt'
+      fullPath: '/prebuilt/'
+      preLoaderRoute: typeof PrebuiltIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prebuilt/$id': {
+      id: '/prebuilt/$id'
+      path: '/prebuilt/$id'
+      fullPath: '/prebuilt/$id'
+      preLoaderRoute: typeof PrebuiltIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BasketRoute: BasketRoute,
+  ConsultationRoute: ConsultationRoute,
+  ContactRoute: ContactRoute,
+  CustomOrdersRoute: CustomOrdersRoute,
+  FaqsRoute: FaqsRoute,
+  ReviewsRoute: ReviewsRoute,
+  ComponentsIdRoute: ComponentsIdRoute,
+  PrebuiltIdRoute: PrebuiltIdRoute,
+  ComponentsIndexRoute: ComponentsIndexRoute,
+  PrebuiltIndexRoute: PrebuiltIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
