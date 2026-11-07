@@ -1,0 +1,103 @@
+import { Link } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { Menu, ShoppingBag, X, Droplets } from "lucide-react";
+import { useBasket } from "@/lib/basket";
+import { BRAND } from "@/lib/data";
+
+const nav = [
+  { to: "/", label: "Home" },
+  { to: "/prebuilt", label: "Prebuilt PCs" },
+  { to: "/custom-orders", label: "Custom Orders" },
+  { to: "/components", label: "Components" },
+  { to: "/consultation", label: "Setup Consultation" },
+  { to: "/reviews", label: "Reviews" },
+  { to: "/faqs", label: "FAQs" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact Us" },
+] as const;
+
+export function Header() {
+  const { count } = useBasket();
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="glass sticky top-0 z-50 border-x-0 border-t-0">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
+        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
+          <Droplets className="h-5 w-5 text-primary" /> {BRAND}
+        </Link>
+        <nav className="hidden items-center gap-1 xl:flex">
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
+              className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <Link to="/basket" className="relative rounded-full p-2 transition-colors hover:bg-secondary" aria-label="Basket">
+            <ShoppingBag className="h-5 w-5" />
+            {count > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
+                {count}
+              </span>
+            )}
+          </Link>
+          <button className="rounded-full p-2 hover:bg-secondary xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav className="flex flex-col border-t px-4 py-3 xl:hidden">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 text-muted-foreground data-[status=active]:text-primary" activeOptions={{ exact: n.to === "/" }}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="mt-24 border-t">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div>
+          <p className="flex items-center gap-2 font-display text-lg font-bold"><Droplets className="h-5 w-5 text-primary" /> {BRAND}</p>
+          <p className="mt-3 text-sm text-muted-foreground">Honest pricing. Transparent builds. A personal experience from first visit to long after delivery.</p>
+        </div>
+        {[
+          { h: "Shop", l: [["/prebuilt", "Prebuilt PCs"], ["/components", "Components"], ["/custom-orders", "Custom Orders"]] },
+          { h: "Services", l: [["/consultation", "Setup Consultation"], ["/contact", "Special Orders"], ["/contact", "Product Support"]] },
+          { h: "Company", l: [["/about", "About Us"], ["/reviews", "Reviews"], ["/faqs", "FAQs"]] },
+        ].map((col) => (
+          <div key={col.h}>
+            <p className="text-sm font-semibold">{col.h}</p>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              {col.l.map(([to, label]) => (
+                <li key={label}><Link to={to} className="hover:text-primary">{label}</Link></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="pb-8 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} {BRAND}. Prices reflect current market and supplier costs.</p>
+    </footer>
+  );
+}
+
+export function PageHeader({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
+  return (
+    <section className="mx-auto max-w-7xl px-4 pb-10 pt-16 animate-rise">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-6xl">{title}</h1>
+      {children && <div className="mt-4 max-w-2xl text-lg text-muted-foreground">{children}</div>}
+    </section>
+  );
+}
