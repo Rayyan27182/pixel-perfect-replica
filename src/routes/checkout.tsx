@@ -117,7 +117,7 @@ function Checkout() {
           <section className="rounded-2xl border p-6">
             <h2 className="text-lg font-bold">Payment method</h2>
             <RadioGroup value={method} onValueChange={setMethod} className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[["card", "Debit / credit card"], ["paypal", "PayPal"], ["google", "Google Pay"]].map(([v, l]) => (
+              {([["card", "Debit / credit card"], ["paypal", "PayPal"], ["google", "Google Pay"]] as const).map(([v, l]) => (
                 <label key={v} className="flex cursor-pointer items-center gap-2 rounded-xl border p-3 text-sm">
                   <RadioGroupItem value={v} /> {l}
                 </label>
