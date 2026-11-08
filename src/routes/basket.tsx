@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { toast } from "sonner";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
@@ -22,7 +21,7 @@ export const Route = createFileRoute("/basket")({
 });
 
 function Basket() {
-  const { items, setQty, remove, total, clear } = useBasket();
+  const { items, setQty, remove, total } = useBasket();
   return (
     <>
       <PageHeader eyebrow="Basket" title="Your basket" />
