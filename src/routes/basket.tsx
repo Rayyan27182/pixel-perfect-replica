@@ -53,9 +53,8 @@ function Basket() {
             </ul>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-card p-6">
               <p className="text-2xl font-bold">Total {gbp(total)}</p>
-              <Button size="lg" onClick={() => { clear(); toast.success("Order placed — we'll email your confirmation shortly."); }}>Checkout</Button>
+              <Button size="lg" asChild><Link to="/checkout">Checkout</Link></Button>
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">Online payment isn't connected yet — checkout is a demo.</p>
           </>
         )}
       </div>
