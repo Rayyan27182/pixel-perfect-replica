@@ -40,7 +40,7 @@ function Components() {
               <h3 className="mt-2 font-semibold">{c.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{c.specs.slice(0, 2).join(" · ")}</p>
               <div className="mt-5 flex items-center justify-between">
-                <span className="font-display text-xl font-bold">{gbp(c.price)}</span>
+                <span className="font-display text-xl font-medium">{gbp(c.price)}</span>
                 <span className={`text-xs ${stockClass(c.stock)}`}>{c.stock}</span>
               </div>
             </Link>

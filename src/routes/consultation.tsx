@@ -43,7 +43,7 @@ function Consultation() {
         <section className="grid gap-8 md:grid-cols-2">
           <div className="rounded-3xl border bg-card p-8 shadow-glow">
             <p className="text-sm text-primary">Home visit pricing</p>
-            <p className="mt-2 font-display text-5xl font-bold">£100</p>
+            <p className="mt-2 font-display text-5xl font-medium">£100</p>
             <ul className="mt-6 space-y-2 text-muted-foreground">
               {["Travel within the standard service area", "Room assessment", "Budget planning", "Setup design recommendations", "Personal consultation", "Written proposal"].map((x) => <li key={x}>✓ {x}</li>)}
             </ul>
@@ -56,26 +56,26 @@ function Consultation() {
             <div className="mt-6 space-y-1 text-sm">
               <p className="flex justify-between"><span>Consultation</span><span>£100</span></p>
               <p className="flex justify-between"><span>Extra travel</span><span>{gbp(consultationPrice(miles) - 100)}</span></p>
-              <p className="flex justify-between border-t pt-2 text-lg font-bold"><span>Total</span><span>{new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(consultationPrice(miles))}</span></p>
+              <p className="flex justify-between border-t pt-2 text-lg font-semibold"><span>Total</span><span>{new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(consultationPrice(miles))}</span></p>
             </div>
           </div>
         </section>
 
         <section className="grid gap-8 md:grid-cols-2">
           <div>
-            <h2 className="text-3xl font-bold">What happens during the visit?</h2>
+            <h2 className="text-3xl font-semibold">What happens during the visit?</h2>
             <p className="mt-3 text-muted-foreground">A Gaming Setup Specialist evaluates your space and talks through your budget, habits, favourite games, streaming goals and style.</p>
             <div className="mt-6 flex flex-wrap gap-2">{evaluate.map((e) => <span key={e} className="rounded-full border px-3 py-1 text-sm">{e}</span>)}</div>
           </div>
           <div>
-            <h2 className="text-3xl font-bold">Personalised setup blueprint</h2>
+            <h2 className="text-3xl font-semibold">Personalised setup blueprint</h2>
             <p className="mt-3 text-muted-foreground">A complete proposal with a budget breakdown explaining exactly where every pound goes.</p>
             <div className="mt-6 flex flex-wrap gap-2">{blueprint.map((e) => <span key={e} className="rounded-full bg-secondary px-3 py-1 text-sm">{e}</span>)}</div>
           </div>
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold">Installation options</h2>
+          <h2 className="text-3xl font-semibold">Installation options</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {installs.map((i) => (
               <div key={i.t} className="rounded-2xl border bg-card p-6 transition-colors hover:border-primary/40">
@@ -88,7 +88,7 @@ function Consultation() {
         </section>
 
         <section>
-          <h2 className="mb-6 text-3xl font-bold">Book a consultation</h2>
+          <h2 className="mb-6 text-3xl font-semibold">Book a consultation</h2>
           <EnquiryForm
             submitLabel="Request booking"
             success="Booking request received"

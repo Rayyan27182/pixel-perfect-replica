@@ -33,8 +33,8 @@ function About() {
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {values.map((v, i) => (
             <div key={v.t} className="rounded-2xl border bg-card p-8">
-              <p className="font-display text-5xl font-bold text-gradient">0{i + 1}</p>
-              <h2 className="mt-4 text-2xl font-bold">{v.t}</h2>
+              <p className="font-display text-5xl font-medium text-gradient">0{i + 1}</p>
+              <h2 className="mt-4 text-2xl font-semibold">{v.t}</h2>
               <p className="mt-3 text-muted-foreground">{v.d}</p>
             </div>
           ))}

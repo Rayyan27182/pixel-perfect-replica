@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/components/$id")({
   }),
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-3xl font-bold">Part not found</h1>
+      <h1 className="text-3xl font-semibold">Part not found</h1>
       <Link to="/components" className="mt-4 inline-block text-primary">Back to components</Link>
     </div>
   ),
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/components/$id")({
 function ComponentPage() {
   const { item } = Route.useLoaderData();
   const { add } = useBasket();
+  const navigate = useNavigate();
   const compat = item.category === "Processors" || item.category === "Motherboards"
     ? "Check socket matches: AM5 pairs with AMD Ryzen 7000/9000, LGA1851 with Intel Core Ultra, LGA1700 with Intel 12th–14th gen."
     : item.category === "Graphics Cards"
@@ -48,17 +49,21 @@ function ComponentPage() {
       <div className="animate-rise">
         <Link to="/components" className="text-sm text-muted-foreground hover:text-primary">← All components</Link>
         <p className="mt-4 text-sm text-primary">{item.category} · {item.sub}</p>
-        <h1 className="mt-1 text-4xl font-bold">{item.name}</h1>
-        <p className="mt-6 font-display text-4xl font-bold">{gbp(item.price)}</p>
+        <h1 className="mt-1 text-4xl font-semibold">{item.name}</h1>
+        <p className="mt-6 font-display text-4xl font-medium">{gbp(item.price)}</p>
+        <p className="mt-1 text-sm text-muted-foreground">Launch RRP {gbp(item.msrp)} · current market price shown</p>
         <p className="mt-1 text-sm text-muted-foreground">Availability: {item.stock}</p>
         <Button size="lg" className="mt-6 w-full" onClick={() => { add({ id: item.id, name: item.name, price: item.price }); toast.success(`${item.name} added to basket`); }}>
           Add to basket
         </Button>
-        <h2 className="mt-10 text-xl font-bold">Specifications & features</h2>
+        <Button size="lg" variant="outline" className="mt-3 w-full" onClick={() => { add({ id: item.id, name: item.name, price: item.price }); navigate({ to: "/checkout" }); }}>
+          Buy now
+        </Button>
+        <h2 className="mt-10 text-xl font-semibold">Specifications & features</h2>
         <ul className="mt-3 space-y-2 text-muted-foreground">
           {item.specs.map((s) => <li key={s}>• {s}</li>)}
         </ul>
-        <h2 className="mt-8 text-xl font-bold">Compatibility</h2>
+        <h2 className="mt-8 text-xl font-semibold">Compatibility</h2>
         <p className="mt-3 text-muted-foreground">{compat}</p>
       </div>
     </div>

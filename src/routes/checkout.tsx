@@ -63,7 +63,7 @@ function Checkout() {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center animate-rise">
         <CheckCircle2 className="mx-auto h-14 w-14 text-primary" />
-        <h1 className="mt-4 text-3xl font-bold">Purchase placed</h1>
+        <h1 className="mt-4 text-3xl font-semibold">Purchase placed</h1>
         <p className="mt-3 text-muted-foreground">Thank you! Your receipt will be emailed to <b>{f.email}</b> within 24 hours.</p>
         <Button asChild className="mt-8"><Link to="/">Back to home</Link></Button>
       </div>
@@ -90,7 +90,7 @@ function Checkout() {
       <form onSubmit={submit} className="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-[1fr_360px]">
         <div className="space-y-8">
           <section className="rounded-2xl border p-6">
-            <h2 className="text-lg font-bold">Your details</h2>
+            <h2 className="text-lg font-semibold">Your details</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div><Label>Full name</Label><Input required maxLength={100} value={f.name} onChange={set("name")} /></div>
               <div><Label>Email</Label><Input type="email" required maxLength={255} value={f.email} onChange={set("email")} /></div>
@@ -100,7 +100,7 @@ function Checkout() {
           </section>
 
           <section className="rounded-2xl border p-6">
-            <h2 className="text-lg font-bold">Optional extras</h2>
+            <h2 className="text-lg font-semibold">Optional extras</h2>
             <div className="mt-4 space-y-3">
               {EXTRAS.map((x) => (
                 <label key={x.id} className="flex cursor-pointer items-center justify-between gap-3 text-sm">
@@ -115,7 +115,7 @@ function Checkout() {
           </section>
 
           <section className="rounded-2xl border p-6">
-            <h2 className="text-lg font-bold">Payment method</h2>
+            <h2 className="text-lg font-semibold">Payment method</h2>
             <RadioGroup value={method} onValueChange={setMethod} className="mt-4 grid gap-3 sm:grid-cols-3">
               {([["card", "Debit / credit card"], ["paypal", "PayPal"], ["google", "Google Pay"]] as const).map(([v, l]) => (
                 <label key={v} className="flex cursor-pointer items-center gap-2 rounded-xl border p-3 text-sm">
@@ -135,7 +135,7 @@ function Checkout() {
         </div>
 
         <aside className="h-fit rounded-2xl border bg-card p-6 lg:sticky lg:top-24">
-          <h2 className="text-lg font-bold">Order summary</h2>
+          <h2 className="text-lg font-semibold">Order summary</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {items.map((i) => (
               <li key={i.id} className="flex justify-between gap-3"><span>{i.qty} × {i.name}</span><span>{gbp(i.price * i.qty)}</span></li>
@@ -144,7 +144,7 @@ function Checkout() {
               <li key={e.id} className="flex justify-between gap-3 text-muted-foreground"><span>{e.name}</span><span>{gbp(e.price)}</span></li>
             ))}
           </ul>
-          <p className="mt-4 flex justify-between border-t pt-4 text-xl font-bold"><span>Total</span><span>{gbp(grand)}</span></p>
+          <p className="mt-4 flex justify-between border-t pt-4 text-xl font-semibold"><span>Total</span><span>{gbp(grand)}</span></p>
           <Button type="submit" size="lg" className="mt-6 w-full">Place order</Button>
         </aside>
       </form>

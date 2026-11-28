@@ -18,7 +18,7 @@ export function PcCard({ pc }: { pc: PC }) {
         </div>
         <h3 className="mt-2 text-lg font-semibold">{pc.name}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{pc.specs.cpu} · {pc.specs.gpu}</p>
-        <p className="mt-4 font-display text-2xl font-bold">{gbp(pc.price)}</p>
+        <p className="mt-4 font-display text-2xl font-medium">{gbp(pc.price)}</p>
       </div>
     </Link>
   );

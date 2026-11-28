@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ShieldCheck, Truck, TrendingUp } from "lucide-react";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/prebuilt/$id")({
   }),
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-3xl font-bold">PC not found</h1>
+      <h1 className="text-3xl font-semibold">PC not found</h1>
       <Link to="/prebuilt" className="mt-4 inline-block text-primary">Back to all PCs</Link>
     </div>
   ),
@@ -37,6 +37,7 @@ export const Route = createFileRoute("/prebuilt/$id")({
 function PcPage() {
   const { pc } = Route.useLoaderData();
   const { add } = useBasket();
+  const navigate = useNavigate();
   const [sel, setSel] = useState<string[]>([]);
   const extra = upgrades.filter((u) => sel.includes(u.name)).reduce((a, b) => a + b.price, 0);
   const total = pc.price + extra;
@@ -55,9 +56,9 @@ function PcPage() {
       <div className="animate-rise">
         <Link to="/prebuilt" className="text-sm text-muted-foreground hover:text-primary">← All PCs</Link>
         <p className="mt-4 text-sm text-primary">{pc.tier}</p>
-        <h1 className="mt-1 text-4xl font-bold md:text-5xl">{pc.name}</h1>
+        <h1 className="mt-1 text-4xl font-semibold md:text-5xl">{pc.name}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{pc.tagline}</p>
-        <p className="mt-6 font-display text-4xl font-bold">{gbp(total)}</p>
+        <p className="mt-6 font-display text-4xl font-medium">{gbp(total)}</p>
         <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><TrendingUp className="h-3.5 w-3.5" /> Updated to current market pricing</p>
 
         <div className="mt-8 rounded-2xl border p-5">
@@ -76,13 +77,14 @@ function PcPage() {
         </div>
 
         <Button size="lg" className="mt-6 w-full" onClick={addToBasket}>Add to basket</Button>
+        <Button size="lg" variant="outline" className="mt-3 w-full" onClick={() => { addToBasket(); navigate({ to: "/checkout" }); }}>Buy now</Button>
 
         <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
           <p className="flex items-center gap-2"><Truck className="h-4 w-4 text-primary" /> Delivery: {pc.delivery}</p>
           <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /> 2-year parts & labour warranty</p>
         </div>
 
-        <h2 className="mt-10 text-xl font-bold">Full specifications</h2>
+        <h2 className="mt-10 text-xl font-semibold">Full specifications</h2>
         <dl className="mt-4 divide-y rounded-2xl border">
           {Object.entries(pc.specs).map(([k, v]) => (
             <div key={k} className="flex justify-between gap-4 px-5 py-3 text-sm">
@@ -92,7 +94,7 @@ function PcPage() {
           ))}
         </dl>
 
-        <h2 className="mt-10 text-xl font-bold">Gaming benchmarks</h2>
+        <h2 className="mt-10 text-xl font-semibold">Gaming benchmarks</h2>
         <p className="mt-1 text-sm text-muted-foreground">Expected average FPS measured in our test lab.</p>
         <div className="mt-4 space-y-4">
           {pc.benchmarks.map((b) => (

@@ -36,8 +36,8 @@ function Index() {
         <img src={hero} alt="Glass gaming PC lit in teal above a reflective floor" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0" style={{ background: "var(--gradient-fade)" }} />
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-40 animate-rise">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">Premium custom gaming PCs</p>
-          <h1 className="mt-4 max-w-4xl text-5xl font-extrabold leading-[1.02] md:text-7xl">
+          <p className="text-sm font-semibold tracking-wide text-primary">Premium custom gaming PCs</p>
+          <h1 className="mt-4 max-w-4xl text-5xl font-medium leading-[1.02] md:text-7xl">
             Built with clarity. <span className="text-gradient">Priced with honesty.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">Gaming systems designed around how you actually play — with prices that reflect the real market, not outdated launch numbers.</p>
@@ -52,9 +52,9 @@ function Index() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-sm uppercase tracking-[0.2em] text-primary">Best sellers</p>
-            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Featured gaming PCs</h2>
+            <h2 className="mt-2 text-3xl font-semibold md:text-4xl">Featured gaming PCs</h2>
           </div>
-          <Link to="/prebuilt" className="text-sm text-primary hover:underline">View all 20 →</Link>
+          <Link to="/prebuilt" className="text-sm text-primary hover:underline">View all →</Link>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((pc) => <PcCard key={pc.id} pc={pc} />)}
@@ -64,7 +64,7 @@ function Index() {
       <section className="mx-auto max-w-7xl px-4">
         <div className="relative overflow-hidden rounded-3xl border bg-card p-10 md:p-16 shadow-glow">
           <Scale className="h-10 w-10 text-primary" />
-          <h2 className="mt-6 max-w-3xl text-3xl font-bold md:text-5xl">Transparency, not misleading discounts.</h2>
+          <h2 className="mt-6 max-w-3xl text-3xl font-semibold md:text-5xl">Transparency, not misleading discounts.</h2>
           <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
             We believe customers deserve honest pricing based on real-world component costs and availability. Prices displayed on our website reflect current market conditions and supplier pricing rather than outdated launch MSRPs.
           </p>
@@ -89,7 +89,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-24">
-        <h2 className="text-3xl font-bold md:text-4xl">Recently completed builds</h2>
+        <h2 className="text-3xl font-semibold md:text-4xl">Recently completed builds</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {recent.map((pc) => <PcCard key={pc.id} pc={pc} />)}
         </div>
@@ -99,14 +99,14 @@ function Index() {
         <img src={setup} alt="Complete gaming room with triple monitors" loading="lazy" width={1600} height={912} className="rounded-3xl border" />
         <div>
           <p className="text-sm uppercase tracking-[0.2em] text-primary">Home visits</p>
-          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Design the whole room, not just the PC.</h2>
+          <h2 className="mt-2 text-3xl font-semibold md:text-4xl">Design the whole room, not just the PC.</h2>
           <p className="mt-4 text-muted-foreground">A Gaming Setup Specialist visits your home, assesses the space and delivers a written blueprint with every pound accounted for. From £100.</p>
           <Button asChild className="mt-6"><Link to="/consultation">Book a consultation</Link></Button>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-24">
-        <h2 className="text-3xl font-bold md:text-4xl">What customers say</h2>
+        <h2 className="text-3xl font-semibold md:text-4xl">What customers say</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {reviews.slice(0, 3).map((r) => (
             <figure key={r.name} className="rounded-2xl border bg-card p-6">
