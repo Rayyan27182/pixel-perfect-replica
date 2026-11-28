@@ -66,7 +66,7 @@ function Contact() {
             <ol className="my-8 grid gap-4 md:grid-cols-5">
               {steps.map(([t, d], i) => (
                 <li key={t} className="rounded-2xl border bg-card p-4">
-                  <p className="font-display text-2xl font-bold text-primary">{i + 1}</p>
+                  <p className="font-display text-2xl font-medium text-primary">{i + 1}</p>
                   <p className="mt-2 font-semibold">{t}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{d}</p>
                 </li>

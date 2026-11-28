@@ -26,7 +26,7 @@ export function Header() {
   return (
     <header className="glass sticky top-0 z-50 border-x-0 border-t-0">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
+        <Link to="/" className="flex items-center gap-2 font-display text-lg font-medium">
           <Droplets className="h-5 w-5 text-primary" /> {BRAND}
         </Link>
         <nav className="hidden items-center gap-1 xl:flex">
@@ -35,7 +35,7 @@ export function Header() {
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground"
+              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground"
             >
               {n.label}
             </Link>
@@ -51,14 +51,14 @@ export function Header() {
               <UserIcon className="h-4 w-4" /> Sign out
             </button>
           ) : (
-            <Link to="/auth" className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground">
+            <Link to="/auth" className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground">
               <UserIcon className="h-4 w-4" /> Sign in
             </Link>
           )}
           <Link to="/basket" className="relative rounded-full p-2 transition-colors hover:bg-secondary" aria-label="Basket">
             <ShoppingBag className="h-5 w-5" />
             {count > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
+              <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground">
                 {count}
               </span>
             )}
@@ -86,7 +86,7 @@ export function Footer() {
     <footer className="mt-24 border-t">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-4">
         <div>
-          <p className="flex items-center gap-2 font-display text-lg font-bold"><Droplets className="h-5 w-5 text-primary" /> {BRAND}</p>
+          <p className="flex items-center gap-2 font-display text-lg font-medium"><Droplets className="h-5 w-5 text-primary" /> {BRAND}</p>
           <p className="mt-3 text-sm text-muted-foreground">Honest pricing. Transparent builds. A personal experience from first visit to long after delivery.</p>
         </div>
         {([
@@ -113,7 +113,7 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow: string; titl
   return (
     <section className="mx-auto max-w-7xl px-4 pb-10 pt-16 animate-rise">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-6xl">{title}</h1>
+      <h1 className="mt-3 max-w-3xl text-4xl font-semibold md:text-6xl">{title}</h1>
       {children && <div className="mt-4 max-w-2xl text-lg text-muted-foreground">{children}</div>}
     </section>
   );

@@ -64,7 +64,7 @@ function Reviews() {
           </div>
         </div>
         <form onSubmit={submit} className="h-fit space-y-4 rounded-2xl border p-6 lg:sticky lg:top-24">
-          <h2 className="text-xl font-bold">Leave a review</h2>
+          <h2 className="text-xl font-semibold">Leave a review</h2>
           <Input name="name" placeholder="Your name" required />
           <select name="type" required className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
             {types.map((t) => <option key={t}>{t}</option>)}
