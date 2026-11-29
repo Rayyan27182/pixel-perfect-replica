@@ -11,6 +11,7 @@ import { useBasket } from "@/lib/basket";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { gbp } from "@/lib/data";
+import { coolingOptions, coolingTotal, WATER_COOLING_UPGRADE_PRICE } from "@/lib/cooling";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -38,6 +39,7 @@ function Checkout() {
   const { items, total, clear } = useBasket();
   const { user } = useAuth();
   const [extras, setExtras] = useState<string[]>([]);
+  const [waterCooling, setWaterCooling] = useState<string[]>([]);
   const [method, setMethod] = useState("card");
   const [done, setDone] = useState(false);
   const [f, setF] = useState({ name: "", email: "", phone: "", address: "", card: "", expiry: "", cvc: "" });
@@ -57,7 +59,9 @@ function Checkout() {
   }, [user]);
 
   const extraTotal = EXTRAS.filter((e) => extras.includes(e.id)).reduce((a, b) => a + b.price, 0);
-  const grand = total + extraTotal;
+  const eligiblePcs = coolingOptions(items);
+  const selectedCooling = eligiblePcs.filter((item) => waterCooling.includes(item.id));
+  const grand = total + extraTotal + coolingTotal(items, waterCooling);
 
   if (done)
     return (
@@ -114,6 +118,24 @@ function Checkout() {
             </div>
           </section>
 
+          {eligiblePcs.length > 0 && (
+            <section className="rounded-2xl border p-6">
+              <h2 className="text-lg font-semibold">Optional water cooling</h2>
+              <p className="mt-2 text-sm text-muted-foreground">360mm all-in-one CPU liquid cooler, fitted and tested. Air cooling is included as standard.</p>
+              <div className="mt-4 space-y-4">
+                {eligiblePcs.map((item) => (
+                  <label key={item.id} className="flex cursor-pointer items-start justify-between gap-3 text-sm">
+                    <span className="flex min-w-0 items-start gap-3">
+                      <Checkbox aria-label={`Water cooling for ${item.name}`} checked={waterCooling.includes(item.id)} onCheckedChange={(checked) => setWaterCooling((selected) => checked ? [...selected, item.id] : selected.filter((id) => id !== item.id))} />
+                      <span>{item.name}{item.qty > 1 && <span className="block text-xs text-muted-foreground">{item.qty} PCs × {gbp(WATER_COOLING_UPGRADE_PRICE)}</span>}</span>
+                    </span>
+                    <span className="shrink-0 text-muted-foreground">+{gbp(item.price)}</span>
+                  </label>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className="rounded-2xl border p-6">
             <h2 className="text-lg font-semibold">Payment method</h2>
             <RadioGroup value={method} onValueChange={setMethod} className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -142,6 +164,9 @@ function Checkout() {
             ))}
             {EXTRAS.filter((e) => extras.includes(e.id)).map((e) => (
               <li key={e.id} className="flex justify-between gap-3 text-muted-foreground"><span>{e.name}</span><span>{gbp(e.price)}</span></li>
+            ))}
+            {selectedCooling.map((item) => (
+              <li key={`cooling-${item.id}`} className="flex justify-between gap-3 text-muted-foreground"><span>{item.qty} × Water cooling — {item.name}</span><span className="shrink-0">{gbp(item.price)}</span></li>
             ))}
           </ul>
           <p className="mt-4 flex justify-between border-t pt-4 text-xl font-semibold"><span>Total</span><span>{gbp(grand)}</span></p>

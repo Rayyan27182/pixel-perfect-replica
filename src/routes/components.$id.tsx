@@ -4,6 +4,7 @@ import { Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useBasket } from "@/lib/basket";
 import { components, gbp } from "@/lib/data";
+import { PRICE_CHECKED_ON } from "@/lib/market-prices";
 
 export const Route = createFileRoute("/components/$id")({
   loader: ({ params }) => {
@@ -51,7 +52,8 @@ function ComponentPage() {
         <p className="mt-4 text-sm text-primary">{item.category} · {item.sub}</p>
         <h1 className="mt-1 text-4xl font-semibold">{item.name}</h1>
         <p className="mt-6 font-display text-4xl font-medium">{gbp(item.price)}</p>
-        <p className="mt-1 text-sm text-muted-foreground">Launch RRP {gbp(item.msrp)} · current market price shown</p>
+        <p className="mt-1 text-sm text-muted-foreground">{item.priceBasis} · {PRICE_CHECKED_ON}</p>
+        {item.priceSource && <a href={item.priceSource} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-primary underline">UK price comparison</a>}
         <p className="mt-1 text-sm text-muted-foreground">Availability: {item.stock}</p>
         <Button size="lg" className="mt-6 w-full" onClick={() => { add({ id: item.id, name: item.name, price: item.price }); toast.success(`${item.name} added to basket`); }}>
           Add to basket

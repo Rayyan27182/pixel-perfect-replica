@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Catalogue rules
+- Keep dated UK price comparisons and clearly labelled fallback estimates in `src/lib/market-prices.ts`; do not apply a blanket MSRP multiplier because markets differ by part category.
+- Resolve checkout cooling eligibility from the basket's base PC ID and charge per unit; components and standard custom-loop builds cannot receive the upgrade twice.
+- Map product images by tier and cooling configuration rather than rotating images; shared catalogue cards and detail pages must use the same product image.
