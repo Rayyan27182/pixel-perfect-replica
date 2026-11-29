@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useBasket } from "@/lib/basket";
 import { gbp, pcs, upgrades } from "@/lib/data";
+import { PRICE_CHECKED_ON } from "@/lib/market-prices";
 
 export const Route = createFileRoute("/prebuilt/$id")({
   loader: ({ params }) => {
@@ -52,6 +53,7 @@ function PcPage() {
     <div className="mx-auto grid max-w-7xl gap-12 px-4 py-12 lg:grid-cols-2">
       <div className="animate-rise">
         <img src={pc.image} alt={pc.name} width={1024} height={1024} className="w-full rounded-3xl border" />
+        <p className="mt-3 text-xs text-muted-foreground">Representative {pc.tier.toLowerCase()} build. Exact component appearance may vary.</p>
       </div>
       <div className="animate-rise">
         <Link to="/prebuilt" className="text-sm text-muted-foreground hover:text-primary">← All PCs</Link>
@@ -59,7 +61,8 @@ function PcPage() {
         <h1 className="mt-1 text-4xl font-semibold md:text-5xl">{pc.name}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{pc.tagline}</p>
         <p className="mt-6 font-display text-4xl font-medium">{gbp(total)}</p>
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><TrendingUp className="h-3.5 w-3.5" /> Updated to current market pricing</p>
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><TrendingUp className="h-3.5 w-3.5" /> UK parts-based estimate · {PRICE_CHECKED_ON}</p>
+        {pc.specs.cooling === "Air" && <p className="mt-3 text-sm text-muted-foreground">Air cooling included. Optional 360mm liquid cooling available at checkout.</p>}
 
         <div className="mt-8 rounded-2xl border p-5">
           <p className="font-semibold">Upgrade options</p>

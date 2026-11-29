@@ -1,6 +1,9 @@
-import pcWhite from "@/assets/pc-white.jpg";
+import pcEntry from "@/assets/pc-entry.jpg";
+import pcMid from "@/assets/pc-mid.jpg";
+import pcHigh from "@/assets/pc-high-air.jpg";
+import pcEnthusiast from "@/assets/pc-enthusiast-air.jpg";
 import pcWater from "@/assets/pc-water.jpg";
-import pcHero from "@/assets/hero-pc.jpg";
+import { componentPricing, completePcPrice, type PriceBasis } from "@/lib/market-prices";
 
 export const BRAND = "Clearwater Systems";
 
@@ -19,7 +22,9 @@ export interface PC {
   bestseller: boolean;
 }
 
-const imgs: string[] = [pcWhite, pcWater, pcHero];
+const tierImages: Record<Tier, string> = {
+  "Entry Level": pcEntry, "Mid Range": pcMid, "High End": pcHigh, "Enthusiast": pcEnthusiast,
+};
 
 type Raw = [string, Tier, number, string, string, string, string, string, string, number, boolean?];
 const raw: Raw[] = [
@@ -28,20 +33,20 @@ const raw: Raw[] = [
   ["Budget Gaming PC", "Entry Level", 599, "Intel Core i3-12100F", "RX 6600 8GB", "16GB DDR4", "500GB NVMe", "Air", "Honest performance at the lowest sensible price.", 70],
   ["Streaming Starter PC", "Entry Level", 829, "Ryzen 5 7600", "RTX 4060 8GB", "32GB DDR5", "1TB NVMe", "Air", "Game and stream without dropped frames.", 95],
   ["RTX 5060 Gaming PC", "Mid Range", 949, "Ryzen 5 7600", "RTX 5060 8GB", "32GB DDR5", "1TB NVMe", "Air", "Smooth 1080p ultra in modern titles.", 110, true],
-  ["RTX 5070 Gaming PC", "Mid Range", 1249, "Ryzen 7 7700", "RTX 5070 12GB", "32GB DDR5", "1TB NVMe", "240mm AIO", "The sweet spot for 1440p gaming.", 120, true],
+  ["RTX 5070 Gaming PC", "Mid Range", 1249, "Ryzen 7 7700", "RTX 5070 12GB", "32GB DDR5", "1TB NVMe", "Air", "The sweet spot for 1440p gaming.", 120, true],
   ["Ryzen Performance PC", "Mid Range", 1149, "Ryzen 7 7800X3D", "RX 9060 XT 16GB", "32GB DDR5", "1TB NVMe", "Air", "Built around the best gaming CPU.", 125],
   ["Competitive Gaming PC", "Mid Range", 1099, "Ryzen 7 7700", "RTX 5060 Ti 16GB", "32GB DDR5", "1TB NVMe", "Air", "Tuned for low latency and high refresh.", 220],
-  ["Triple Monitor Ready PC", "Mid Range", 1349, "Ryzen 7 7700", "RX 9070 16GB", "32GB DDR5", "2TB NVMe", "240mm AIO", "Enough outputs and power for sim rigs.", 115],
-  ["RTX 5070 Ti Gaming PC", "High End", 1699, "Ryzen 7 9700X", "RTX 5070 Ti 16GB", "32GB DDR5", "2TB NVMe", "360mm AIO", "High-refresh 1440p, comfortable 4K.", 150, true],
-  ["RTX 5080 Gaming PC", "High End", 2199, "Ryzen 7 9800X3D", "RTX 5080 16GB", "32GB DDR5", "2TB NVMe", "360mm AIO", "Uncompromising 4K performance.", 135],
-  ["1440p Ultra Gaming PC", "High End", 1599, "Ryzen 7 7800X3D", "RX 9070 XT 16GB", "32GB DDR5", "2TB NVMe", "280mm AIO", "Max settings at 1440p, every game.", 145],
-  ["High Refresh Rate Gaming PC", "High End", 1899, "Ryzen 7 9800X3D", "RTX 5070 Ti 16GB", "32GB DDR5", "2TB NVMe", "360mm AIO", "Built to feed 240Hz+ monitors.", 260],
-  ["Streaming & Gaming PC", "High End", 1999, "Ryzen 9 9900X", "RTX 5070 Ti 16GB", "64GB DDR5", "2TB NVMe", "360mm AIO", "Twelve cores for gaming and encoding.", 140],
-  ["4K Gaming PC", "Enthusiast", 2899, "Ryzen 7 9800X3D", "RTX 5080 16GB", "64GB DDR5", "4TB NVMe", "360mm AIO", "Native 4K at high refresh.", 110],
-  ["RGB Showcase PC", "Enthusiast", 2499, "Ryzen 7 9800X3D", "RTX 5070 Ti 16GB", "32GB DDR5", "2TB NVMe", "360mm AIO", "Panoramic glass, fully synced lighting.", 150],
+  ["Triple Monitor Ready PC", "Mid Range", 1349, "Ryzen 7 7700", "RX 9070 16GB", "32GB DDR5", "2TB NVMe", "Air", "Enough outputs and power for sim rigs.", 115],
+  ["RTX 5070 Ti Gaming PC", "High End", 1699, "Ryzen 7 9700X", "RTX 5070 Ti 16GB", "32GB DDR5", "2TB NVMe", "Air", "High-refresh 1440p, comfortable 4K.", 150, true],
+  ["RTX 5080 Gaming PC", "High End", 2199, "Ryzen 7 9800X3D", "RTX 5080 16GB", "32GB DDR5", "2TB NVMe", "Air", "Uncompromising 4K performance.", 135],
+  ["1440p Ultra Gaming PC", "High End", 1599, "Ryzen 7 7800X3D", "RX 9070 XT 16GB", "32GB DDR5", "2TB NVMe", "Air", "Max settings at 1440p, every game.", 145],
+  ["High Refresh Rate Gaming PC", "High End", 1899, "Ryzen 7 9800X3D", "RTX 5070 Ti 16GB", "32GB DDR5", "2TB NVMe", "Air", "Built to feed 240Hz+ monitors.", 260],
+  ["Streaming & Gaming PC", "High End", 1999, "Ryzen 9 9900X", "RTX 5070 Ti 16GB", "64GB DDR5", "2TB NVMe", "Air", "Twelve cores for gaming and encoding.", 140],
+  ["4K Gaming PC", "Enthusiast", 2899, "Ryzen 7 9800X3D", "RTX 5080 16GB", "64GB DDR5", "4TB NVMe", "Air", "Native 4K at high refresh.", 110],
+  ["RGB Showcase PC", "Enthusiast", 2499, "Ryzen 7 9800X3D", "RTX 5070 Ti 16GB", "32GB DDR5", "2TB NVMe", "Air", "Panoramic glass, fully synced lighting.", 150],
   ["Water Cooled Gaming PC", "Enthusiast", 3499, "Ryzen 9 9950X3D", "RTX 5080 16GB", "64GB DDR5", "4TB NVMe", "Custom loop", "Hand-bent hardline custom loop.", 145],
-  ["Ultimate Gaming Rig", "Enthusiast", 3999, "Ryzen 7 9800X3D", "RTX 5090 32GB", "64GB DDR5", "4TB NVMe", "420mm AIO", "The fastest gaming PC we can build.", 175],
-  ["Flagship Performance PC", "Enthusiast", 4499, "Ryzen 9 9950X3D", "RTX 5090 32GB", "96GB DDR5", "8TB NVMe", "420mm AIO", "Gaming, creating, everything at once.", 170],
+  ["Ultimate Gaming Rig", "Enthusiast", 3999, "Ryzen 7 9800X3D", "RTX 5090 32GB", "64GB DDR5", "4TB NVMe", "Air", "The fastest gaming PC we can build.", 175],
+  ["Flagship Performance PC", "Enthusiast", 4499, "Ryzen 9 9950X3D", "RTX 5090 32GB", "96GB DDR5", "8TB NVMe", "Air", "Gaming, creating, everything at once.", 170],
   ["Limited Edition Showcase Build", "Enthusiast", 5299, "Ryzen 9 9950X3D", "RTX 5090 32GB", "96GB DDR5", "8TB NVMe", "Custom loop", "One-off showcase, numbered build plate.", 170],
 ];
 
@@ -51,8 +56,8 @@ export const pcs: PC[] = raw.map(([name, tier, price, cpu, gpu, ram, storage, co
   id: slug(name),
   name,
   tier,
-  price,
-  image: imgs[i % 3]!,
+  price: completePcPrice(cpu, gpu, ram, storage, tier, cooling === "Custom loop", 125, gpu === "RTX 3050 6GB" ? 169 : gpu === "RTX 4060 8GB" ? 279 : gpu === "RX 6600 8GB" ? 199 : price * 0.4),
+  image: cooling === "Custom loop" ? pcWater : tierImages[tier],
   tagline,
   bestseller: raw[i]?.[10] ?? false,
   specs: {
@@ -62,7 +67,7 @@ export const pcs: PC[] = raw.map(([name, tier, price, cpu, gpu, ram, storage, co
     storage,
     cooling,
     psu: price > 2500 ? "1000W 80+ Gold" : price > 1300 ? "850W 80+ Gold" : "650W 80+ Bronze",
-    case: tier === "Enthusiast" ? "Dual-chamber panoramic glass" : "Airflow mesh mid-tower",
+    case: "Airflow mesh mid-tower",
   },
   benchmarks: [
     { game: "Fortnite (Performance)", res: "1080p", fps: Math.round(fps * 1.9) },
@@ -86,21 +91,24 @@ export interface Component {
   name: string;
   category: string;
   sub: string;
-  /** Manufacturer's recommended price at launch. */
+  /** Legacy reference used only where no current comparison exists. */
   msrp: number;
-  /** Current market price we charge. */
+  priceBasis: PriceBasis;
+  priceSource?: string;
+  /** Catalogue price based on comparisons or labelled estimates. */
   price: number;
   stock: "In stock" | "Low stock" | "Pre-order";
   specs: string[];
 }
 
-/** Parts now sell above launch MSRP; market price = MSRP plus this share. */
-export const MARKET_MARKUP = 0.18;
-export const marketPrice = (msrp: number) => Math.round(msrp * (1 + MARKET_MARKUP));
-
-const c = (name: string, category: string, sub: string, msrp: number, stock: Component["stock"], specs: string[]): Component => ({
-  id: slug(name), name, category, sub, msrp, price: marketPrice(msrp), stock, specs,
-});
+const c = (name: string, category: string, sub: string, msrp: number, stock: Component["stock"], specs: string[]): Component => {
+  const pricing = componentPricing(name, category, msrp);
+  return {
+    id: slug(name), name, category, sub, msrp, stock, specs,
+    price: pricing.price, priceBasis: pricing.basis,
+    ...(pricing.source ? { priceSource: pricing.source } : {}),
+  };
+};
 
 const baseComponents: Component[] = [
   c("AMD Ryzen 7 9800X3D", "Processors", "AMD Ryzen", 449, "Low stock", ["8 cores / 16 threads", "AM5 socket", "96MB L3 cache", "120W TDP"]),
@@ -125,7 +133,7 @@ const baseComponents: Component[] = [
 ];
 
 const stocks: Component["stock"][] = ["In stock", "In stock", "In stock", "Low stock", "In stock", "Pre-order"];
-const P = (s: string): [string, number, string[]] => { const [n, p, sp] = s.split("|"); return [n!, Number(p), sp!.split(",")]; };
+const P = (s: string): [string, number, string[]] => { const [n, p, sp] = s.split("|"); return [n ?? "", Number(p), (sp ?? "").split(",")]; };
 const families: [string, string, string, string[]][] = [
   ["Processors", "AMD Ryzen", "AMD ", ["Ryzen 5 5500|89|6 cores / 12 threads,AM4 socket", "Ryzen 5 5600X|129|6 cores / 12 threads,AM4 socket", "Ryzen 7 5700X|159|8 cores / 16 threads,AM4 socket", "Ryzen 7 5800X3D|299|8 cores / 16 threads,AM4 socket,3D V-Cache", "Ryzen 5 7500F|149|6 cores / 12 threads,AM5 socket", "Ryzen 5 7600X|199|6 cores / 12 threads,AM5 socket", "Ryzen 7 7700|249|8 cores / 16 threads,AM5 socket", "Ryzen 7 7700X|269|8 cores / 16 threads,AM5 socket", "Ryzen 7 7800X3D|399|8 cores / 16 threads,AM5 socket,3D V-Cache", "Ryzen 9 7900X|349|12 cores / 24 threads,AM5 socket", "Ryzen 9 7950X|499|16 cores / 32 threads,AM5 socket", "Ryzen 5 9600X|229|6 cores / 12 threads,AM5 socket", "Ryzen 7 9700X|299|8 cores / 16 threads,AM5 socket", "Ryzen 9 9900X|429|12 cores / 24 threads,AM5 socket", "Ryzen 9 9950X|599|16 cores / 32 threads,AM5 socket", "Ryzen 9 9950X3D|699|16 cores / 32 threads,AM5 socket,3D V-Cache"]],
   ["Processors", "Intel Core", "Intel ", ["Core i3-12100F|79|4 cores / 8 threads,LGA1700 socket", "Core i5-12400F|119|6 cores / 12 threads,LGA1700 socket", "Core i5-13400F|169|10 cores / 16 threads,LGA1700 socket", "Core i5-14400F|189|10 cores / 16 threads,LGA1700 socket", "Core i7-14700K|379|20 cores / 28 threads,LGA1700 socket", "Core i9-14900K|529|24 cores / 32 threads,LGA1700 socket", "Core Ultra 5 245K|289|14 cores,LGA1851 socket", "Core Ultra 9 285K|579|24 cores,LGA1851 socket"]],
@@ -154,7 +162,7 @@ for (const [n, p, sp] of [["MSI B650 Tomahawk Wi-Fi", 199, "AM5,Wi-Fi 6E"], ["AS
 const generated: Component[] = families.flatMap(([cat, sub, prefix, items]) => items.map(P).map(([n, p, sp]) => c(prefix + n, cat, sub, p, "In stock", sp)));
 const seen = new Set(baseComponents.map((x) => x.id));
 export const components: Component[] = [...baseComponents, ...generated.filter((x) => !seen.has(x.id) && (seen.add(x.id), true))]
-  .map((x, i) => (i < baseComponents.length ? x : { ...x, stock: stocks[i % stocks.length]! }));
+  .map((x, i) => (i < baseComponents.length ? x : { ...x, stock: stocks[i % stocks.length] ?? "In stock" }));
 
 export const componentCategories = Array.from(new Set(components.map((x) => x.category)));
 
