@@ -10,7 +10,7 @@ export const POSTCODE_RE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 
 /** True when the email's domain can receive mail (has MX records). */
 export async function emailDomainExists(email: string): Promise<boolean> {
-  const domain = email.split("@")[1];
+  const domain = email.split("@")[1] ?? "";
   try {
     const r = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=MX`);
     const j = await r.json();
