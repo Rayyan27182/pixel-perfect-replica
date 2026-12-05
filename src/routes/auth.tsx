@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { PasswordMeter } from "@/components/site/PasswordMeter";
+import { passwordStrength } from "@/lib/password-strength";
 import { EMAIL_RE, POSTCODE_RE, emailDomainExists, isValidUkPhone, postcodeExists } from "@/lib/signup-validation";
 
 export const Route = createFileRoute("/auth")({
@@ -39,6 +41,7 @@ function AuthPage() {
     const fail = (m: string) => { setBusy(false); toast.error(m); };
     if (!EMAIL_RE.test(email)) return fail("Please enter a valid email address.");
     if (mode === "up") {
+      if (!passwordStrength(f.password).ok) return fail("Please choose a stronger password.");
       if (!isValidUkPhone(f.phone)) return fail("That phone number doesn't look real. Use a UK number like 07700 900123.");
       if (f.address.trim().length < 5) return fail("Please enter your street address.");
       if (!POSTCODE_RE.test(f.postcode.trim())) return fail("Please enter a valid UK postcode.");
@@ -76,6 +79,13 @@ function AuthPage() {
       toast.success("Signed in");
       navigate({ to: "/" });
     }
+  };
+
+  const forgot = async () => {
+    const email = f.email.trim();
+    if (!EMAIL_RE.test(email)) { toast.error("Enter your email above first."); return; }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+    if (error) toast.error(error.message); else toast.success("If that account exists, we've emailed a link to reset your password.");
   };
 
   const resend = async () => {
@@ -123,7 +133,8 @@ function AuthPage() {
             </>
           )}
           <div><Label>Email</Label><Input type="email" required value={f.email} onChange={set("email")} /></div>
-          <div><Label>Password</Label><Input type="password" required minLength={6} value={f.password} onChange={set("password")} /></div>
+          <div><Label>Password</Label><Input type="password" required minLength={6} value={f.password} onChange={set("password")} />{mode === "up" && <PasswordMeter value={f.password} />}</div>
+          {mode === "in" && <button type="button" onClick={forgot} className="text-sm text-primary underline">Forgot password? Email me a reset link</button>}
           <Button type="submit" className="w-full" disabled={busy}>{mode === "in" ? "Sign in" : "Create account"}</Button>
         </form>
         {unconfirmed && mode === "in" && (

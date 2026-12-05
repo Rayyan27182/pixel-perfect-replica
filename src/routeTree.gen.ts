@@ -18,6 +18,7 @@ import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomOrdersRouteImport } from './routes/custom-orders'
 import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ComponentsIndexRouteImport } from './routes/components.index'
 import { Route as ComponentsIdRouteImport } from './routes/components.$id'
@@ -69,6 +70,11 @@ const FaqsRoute = FaqsRouteImport.update({
   path: '/faqs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/custom-orders': typeof CustomOrdersRoute
   '/faqs': typeof FaqsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/components/$id': typeof ComponentsIdRoute
   '/prebuilt/$id': typeof PrebuiltIdRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/custom-orders': typeof CustomOrdersRoute
   '/faqs': typeof FaqsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/components/$id': typeof ComponentsIdRoute
   '/prebuilt/$id': typeof PrebuiltIdRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/custom-orders': typeof CustomOrdersRoute
   '/faqs': typeof FaqsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/components/$id': typeof ComponentsIdRoute
   '/prebuilt/$id': typeof PrebuiltIdRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/custom-orders'
     | '/faqs'
+    | '/reset-password'
     | '/reviews'
     | '/components/$id'
     | '/prebuilt/$id'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/custom-orders'
     | '/faqs'
+    | '/reset-password'
     | '/reviews'
     | '/components/$id'
     | '/prebuilt/$id'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/custom-orders'
     | '/faqs'
+    | '/reset-password'
     | '/reviews'
     | '/components/$id'
     | '/prebuilt/$id'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CustomOrdersRoute: typeof CustomOrdersRoute
   FaqsRoute: typeof FaqsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewsRoute: typeof ReviewsRoute
   ComponentsIdRoute: typeof ComponentsIdRoute
   PrebuiltIdRoute: typeof PrebuiltIdRoute
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reviews': {
       id: '/reviews'
       path: '/reviews'
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CustomOrdersRoute: CustomOrdersRoute,
   FaqsRoute: FaqsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ReviewsRoute: ReviewsRoute,
   ComponentsIdRoute: ComponentsIdRoute,
   PrebuiltIdRoute: PrebuiltIdRoute,
