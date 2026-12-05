@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { EMAIL_RE, POSTCODE_RE, emailDomainExists, isValidUkPhone, postcodeExists } from "@/lib/signup-validation";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -27,31 +28,59 @@ function AuthPage() {
   const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const [f, setF] = useState({ name: "", email: "", password: "", phone: "", address: "" });
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const [f, setF] = useState({ name: "", email: "", password: "", phone: "", address: "", postcode: "" });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
+    const email = f.email.trim();
+    const fail = (m: string) => { setBusy(false); toast.error(m); };
+    if (!EMAIL_RE.test(email)) return fail("Please enter a valid email address.");
     if (mode === "up") {
-      const { error } = await supabase.auth.signUp({
-        email: f.email.trim(),
+      if (!isValidUkPhone(f.phone)) return fail("That phone number doesn't look real. Use a UK number like 07700 900123.");
+      if (f.address.trim().length < 5) return fail("Please enter your street address.");
+      if (!POSTCODE_RE.test(f.postcode.trim())) return fail("Please enter a valid UK postcode.");
+      const [emailOk, postcodeOk] = await Promise.all([emailDomainExists(email), postcodeExists(f.postcode)]);
+      if (!emailOk) return fail("That email address doesn't exist — its domain can't receive mail.");
+      if (!postcodeOk) return fail("That postcode doesn't exist. Please check your address.");
+      const { data, error } = await supabase.auth.signUp({
+        email,
         password: f.password,
         options: {
           emailRedirectTo: window.location.origin,
-          data: { full_name: f.name.trim(), phone: f.phone.trim(), address: f.address.trim() },
+          data: { full_name: f.name.trim(), phone: f.phone.trim(), address: `${f.address.trim()}, ${f.postcode.trim().toUpperCase()}` },
         },
       });
       setBusy(false);
       if (error) { toast.error(error.message); return; }
+      if (data.user && data.user.identities?.length === 0) {
+        toast.error("An account with this email already exists. Please sign in instead.");
+        setMode("in");
+        return;
+      }
       setSent(true);
     } else {
-      const { error } = await supabase.auth.signInWithPassword({ email: f.email.trim(), password: f.password });
+      const { error } = await supabase.auth.signInWithPassword({ email, password: f.password });
       setBusy(false);
-      if (error) { toast.error(error.message); return; }
+      if (error) {
+        if (/not confirmed/i.test(error.message)) {
+          setUnconfirmed(true);
+          toast.error("Your account exists but isn't confirmed yet. Check your email for the link.");
+        } else if (/invalid login/i.test(error.message)) {
+          toast.error("No account matches that email and password.");
+        } else toast.error(error.message);
+        return;
+      }
       toast.success("Signed in");
       navigate({ to: "/" });
     }
+  };
+
+  const resend = async () => {
+    const { error } = await supabase.auth.resend({ type: "signup", email: f.email.trim(), options: { emailRedirectTo: window.location.origin } });
+    if (error) toast.error(error.message); else toast.success("Confirmation email sent again — check your inbox and spam.");
   };
 
   const google = async () => {
@@ -88,14 +117,18 @@ function AuthPage() {
           {mode === "up" && (
             <>
               <div><Label>Full name</Label><Input required maxLength={100} value={f.name} onChange={set("name")} /></div>
-              <div><Label>Phone</Label><Input type="tel" maxLength={30} value={f.phone} onChange={set("phone")} /></div>
-              <div><Label>Address</Label><Input maxLength={300} value={f.address} onChange={set("address")} /></div>
+              <div><Label>Phone</Label><Input type="tel" required maxLength={30} value={f.phone} onChange={set("phone")} /></div>
+              <div><Label>Street address</Label><Input required maxLength={300} value={f.address} onChange={set("address")} /></div>
+              <div><Label>Postcode</Label><Input required maxLength={10} value={f.postcode} onChange={set("postcode")} /></div>
             </>
           )}
           <div><Label>Email</Label><Input type="email" required value={f.email} onChange={set("email")} /></div>
           <div><Label>Password</Label><Input type="password" required minLength={6} value={f.password} onChange={set("password")} /></div>
           <Button type="submit" className="w-full" disabled={busy}>{mode === "in" ? "Sign in" : "Create account"}</Button>
         </form>
+        {unconfirmed && mode === "in" && (
+          <button type="button" className="mt-3 w-full text-sm underline" onClick={resend}>Resend confirmation email</button>
+        )}
         <button className="mt-4 w-full text-sm text-primary" onClick={() => setMode(mode === "in" ? "up" : "in")}>
           {mode === "in" ? "New here? Create an account" : "Already have an account? Sign in"}
         </button>
