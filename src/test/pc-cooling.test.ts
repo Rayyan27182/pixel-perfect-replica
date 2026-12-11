@@ -1,8 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { pcs } from "@/lib/data";
 import { coolingOptions, coolingTotal } from "@/lib/cooling";
+import entryPhoto from "@/assets/realistic-pc-entry.jpg.asset.json";
+import midPhoto from "@/assets/realistic-pc-mid.jpg.asset.json";
+import highPhoto from "@/assets/realistic-pc-high-air.jpg.asset.json";
+import enthusiastPhoto from "@/assets/realistic-pc-enthusiast-air.jpg.asset.json";
+import waterPhoto from "@/assets/realistic-custom-loop.jpg.asset.json";
 
 describe("PC cooling", () => {
+  it("matches all 20 PC photos to their tier and standard cooling", () => {
+    const photos = { "Entry Level": entryPhoto.url, "Mid Range": midPhoto.url, "High End": highPhoto.url, "Enthusiast": enthusiastPhoto.url };
+    expect(pcs).toHaveLength(20);
+    for (const pc of pcs) {
+      expect(pc.image).toBe(pc.specs.cooling === "Custom loop" ? waterPhoto.url : photos[pc.tier]);
+    }
+    expect(pcs.filter((pc) => pc.image === waterPhoto.url).map((pc) => pc.name)).toEqual(["Water Cooled Gaming PC", "Limited Edition Showcase Build"]);
+  });
   it("includes water cooling only on the two water-cooled PCs", () => {
     expect(pcs.filter((pc) => pc.specs.cooling === "Custom loop").map((pc) => pc.name)).toEqual(["Water Cooled Gaming PC", "Limited Edition Showcase Build"]);
     expect(pcs.filter((pc) => pc.specs.cooling !== "Custom loop").every((pc) => pc.specs.cooling === "Air")).toBe(true);

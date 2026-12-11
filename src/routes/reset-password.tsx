@@ -10,7 +10,15 @@ import { supabase } from "@/integrations/supabase/client";
 import { passwordStrength } from "@/lib/password-strength";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Reset password — Clearwater Systems" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Reset password — Clearwater Systems" },
+    { name: "description", content: "Choose and confirm a new password for your Clearwater Systems account." },
+    { property: "og:title", content: "Reset password — Clearwater Systems" },
+    { property: "og:description", content: "Securely reset your Clearwater Systems account password." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: ResetPage,
 });
 

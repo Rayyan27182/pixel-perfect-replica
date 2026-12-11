@@ -1,8 +1,8 @@
-import pcEntry from "@/assets/pc-entry.jpg";
-import pcMid from "@/assets/pc-mid.jpg";
-import pcHigh from "@/assets/pc-high-air.jpg";
-import pcEnthusiast from "@/assets/pc-enthusiast-air.jpg";
-import pcWater from "@/assets/pc-water.jpg";
+import pcEntry from "@/assets/realistic-pc-entry.jpg.asset.json";
+import pcMid from "@/assets/realistic-pc-mid.jpg.asset.json";
+import pcHigh from "@/assets/realistic-pc-high-air.jpg.asset.json";
+import pcEnthusiast from "@/assets/realistic-pc-enthusiast-air.jpg.asset.json";
+import pcWater from "@/assets/realistic-custom-loop.jpg.asset.json";
 import { componentPricing, completePcPrice, type PriceBasis } from "@/lib/market-prices";
 
 export const BRAND = "Clearwater Systems";
@@ -23,7 +23,7 @@ export interface PC {
 }
 
 const tierImages: Record<Tier, string> = {
-  "Entry Level": pcEntry, "Mid Range": pcMid, "High End": pcHigh, "Enthusiast": pcEnthusiast,
+  "Entry Level": pcEntry.url, "Mid Range": pcMid.url, "High End": pcHigh.url, "Enthusiast": pcEnthusiast.url,
 };
 
 type Raw = [string, Tier, number, string, string, string, string, string, string, number, boolean?];
@@ -57,7 +57,7 @@ export const pcs: PC[] = raw.map(([name, tier, price, cpu, gpu, ram, storage, co
   name,
   tier,
   price: completePcPrice(cpu, gpu, ram, storage, tier, cooling === "Custom loop", 125, gpu === "RTX 3050 6GB" ? 169 : gpu === "RTX 4060 8GB" ? 279 : gpu === "RX 6600 8GB" ? 199 : price * 0.4),
-  image: cooling === "Custom loop" ? pcWater : tierImages[tier],
+  image: cooling === "Custom loop" ? pcWater.url : tierImages[tier],
   tagline,
   bestseller: raw[i]?.[10] ?? false,
   specs: {

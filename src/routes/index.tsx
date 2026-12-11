@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Headphones, Scale, Wrench, Star, Tag } from "lucide-react";
-import hero from "@/assets/hero-pc.jpg";
+import hero from "@/assets/realistic-air-cooled-wide.jpg.asset.json";
 import setup from "@/assets/setup-room.jpg";
 import { Button } from "@/components/ui/button";
 import { PcCard } from "@/components/site/PcCard";
@@ -33,7 +33,7 @@ function Index() {
   return (
     <>
       <section className="relative -mt-16 flex min-h-[92vh] items-end overflow-hidden">
-        <img src={hero} alt="Glass gaming PC lit in teal above a reflective floor" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={hero.url} alt="Realistic black mesh gaming PC with a tower air cooler and subtle white fan lighting" width={1792} height={1008} className="absolute inset-0 h-full w-full object-cover object-right" />
         <div className="absolute inset-0" style={{ background: "var(--gradient-fade)" }} />
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-40 animate-rise">
           <p className="text-sm font-semibold tracking-wide text-primary">Premium custom gaming PCs</p>

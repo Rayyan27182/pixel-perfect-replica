@@ -1,4 +1,5 @@
-- [ ] Match all PC photos to tier; retain liquid cooling only on the two custom-loop builds.
+- [x] Match all PC photos to tier; retain liquid cooling only on the two custom-loop builds.
+- [x] Replace futuristic home and about PC imagery with realistic air-cooled photography.
 - [ ] Add per-PC optional water cooling at checkout.
 - [ ] Compare UK component listings and revise component and complete-PC prices.
 - [ ] Replace favicon with C and vertically stacked W/S; verify flows and tests.

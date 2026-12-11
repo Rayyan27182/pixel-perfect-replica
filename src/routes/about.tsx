@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/hero-pc.jpg";
+import hero from "@/assets/realistic-air-cooled-wide.jpg.asset.json";
 import { PageHeader } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/about")({
@@ -29,7 +29,7 @@ function About() {
         We help customers create systems and gaming environments that genuinely suit their needs.
       </PageHeader>
       <div className="mx-auto max-w-7xl px-4">
-        <img src={hero} alt="Clearwater Systems gaming PC" loading="lazy" width={1920} height={1088} className="h-80 w-full rounded-3xl border object-cover" />
+        <img src={hero.url} alt="Clearwater Systems air-cooled gaming PC in a black mesh case" loading="lazy" width={1792} height={1008} className="h-80 w-full rounded-3xl border object-cover object-right" />
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {values.map((v, i) => (
             <div key={v.t} className="rounded-2xl border bg-card p-8">
