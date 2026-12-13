@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
-import { Menu, ShoppingBag, X, Droplets, User as UserIcon } from "lucide-react";
+import { Menu, ShoppingBag, X, Droplets, LogOut, User as UserIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,6 +24,17 @@ export function Header() {
   const { count } = useBasket();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  const signOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    toast.success("Signed out");
+    await navigate({ to: "/auth", replace: true });
+  };
+
   return (
     <header className="glass sticky top-0 z-50 border-x-0 border-t-0">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
@@ -43,13 +55,14 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           {user ? (
-            <button
-              onClick={async () => { await supabase.auth.signOut(); toast.success("Signed out"); }}
-              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm hover:bg-secondary"
-              title={user.email ?? ""}
-            >
-              <UserIcon className="h-4 w-4" /> Sign out
-            </button>
+            <>
+              <Link to="/account" className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm hover:bg-secondary" title={user.email ?? ""}>
+                <UserIcon className="h-4 w-4" /> Account
+              </Link>
+              <button onClick={signOut} className="rounded-full p-2 hover:bg-secondary" aria-label="Sign out" title="Sign out">
+                <LogOut className="h-4 w-4" />
+              </button>
+            </>
           ) : (
             <Link to="/auth" className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground">
               <UserIcon className="h-4 w-4" /> Sign in

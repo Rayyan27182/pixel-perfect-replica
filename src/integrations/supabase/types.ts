@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_security_events: {
+        Row: {
+          created_at: string
+          detail: string
+          device_hash: string | null
+          device_label: string | null
+          event_type: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail?: string
+          device_hash?: string | null
+          device_label?: string | null
+          event_type: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          detail?: string
+          device_hash?: string | null
+          device_label?: string | null
+          event_type?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           address: string | null

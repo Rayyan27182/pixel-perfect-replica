@@ -31,18 +31,25 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [unconfirmed, setUnconfirmed] = useState(false);
+  const [mfa, setMfa] = useState<{ factorId: string; challengeId: string } | null>(null);
+  const [mfaCode, setMfaCode] = useState("");
   const [f, setF] = useState({ name: "", email: "", password: "", phone: "", address: "", postcode: "" });
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
+  const set = (key: keyof typeof f) => (event: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [key]: event.target.value });
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const finishSignIn = async () => {
+    toast.success("Signed in");
+    await navigate({ to: "/account" });
+  };
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
     setBusy(true);
     const email = f.email.trim();
-    const fail = (m: string) => { setBusy(false); toast.error(m); };
+    const fail = (message: string) => { setBusy(false); toast.error(message); };
     if (!EMAIL_RE.test(email)) return fail("Please enter a valid email address.");
     if (mode === "up") {
-      if (!passwordStrength(f.password).ok) return fail("Please choose a stronger password.");
-      if (!isValidUkPhone(f.phone)) return fail("That phone number doesn't look real. Use a UK number like 07700 900123.");
+      if (!passwordStrength(f.password).ok) return fail("Please meet every password requirement below.");
+      if (f.phone.trim() && !isValidUkPhone(f.phone)) return fail("Use a valid UK phone number, or leave the optional phone field empty.");
       if (f.address.trim().length < 5) return fail("Please enter your street address.");
       if (!POSTCODE_RE.test(f.postcode.trim())) return fail("Please enter a valid UK postcode.");
       const [emailOk, postcodeOk] = await Promise.all([emailDomainExists(email), postcodeExists(f.postcode)]);
@@ -53,7 +60,7 @@ function AuthPage() {
         password: f.password,
         options: {
           emailRedirectTo: window.location.origin,
-          data: { full_name: f.name.trim(), phone: f.phone.trim(), address: `${f.address.trim()}, ${f.postcode.trim().toUpperCase()}` },
+          data: { full_name: f.name.trim(), phone: f.phone.trim() || null, address: `${f.address.trim()}, ${f.postcode.trim().toUpperCase()}` },
         },
       });
       setBusy(false);
@@ -66,8 +73,8 @@ function AuthPage() {
       setSent(true);
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password: f.password });
-      setBusy(false);
       if (error) {
+        setBusy(false);
         if (/not confirmed/i.test(error.message)) {
           setUnconfirmed(true);
           toast.error("Your account exists but isn't confirmed yet. Check your email for the link.");
@@ -76,9 +83,57 @@ function AuthPage() {
         } else toast.error(error.message);
         return;
       }
-      toast.success("Signed in");
-      navigate({ to: "/" });
+      const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) {
+        setBusy(false);
+        toast.error(assuranceError.message);
+        return;
+      }
+      if (assurance.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
+        const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
+        const factor = factors?.totp.find((item) => item.status === "verified");
+        if (factorsError || !factor) {
+          setBusy(false);
+          toast.error("Your authenticator setup could not be found. Please contact support.");
+          return;
+        }
+        const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id });
+        setBusy(false);
+        if (challengeError) {
+          toast.error(challengeError.message);
+          return;
+        }
+        setMfa({ factorId: factor.id, challengeId: challenge.id });
+        return;
+      }
+      setBusy(false);
+      await finishSignIn();
     }
+  };
+
+  const verifyMfa = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!mfa) return;
+    setBusy(true);
+    const { error } = await supabase.auth.mfa.verify({
+      factorId: mfa.factorId,
+      challengeId: mfa.challengeId,
+      code: mfaCode,
+    });
+    setBusy(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    setMfa(null);
+    setMfaCode("");
+    await finishSignIn();
+  };
+
+  const cancelMfa = async () => {
+    await supabase.auth.signOut();
+    setMfa(null);
+    setMfaCode("");
   };
 
   const forgot = async () => {
@@ -94,21 +149,40 @@ function AuthPage() {
   };
 
   const google = async () => {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
-    if (r.error) { toast.error("Google sign-in failed"); return; }
-    if (r.redirected) return;
-    navigate({ to: "/" });
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    if (result.error) { toast.error("Google sign-in failed"); return; }
+    if (result.redirected) return;
+    await finishSignIn();
   };
 
-  if (sent)
+  if (sent) {
     return (
       <>
         <PageHeader eyebrow="Account" title="Check your email" />
         <p className="mx-auto max-w-md px-4 text-muted-foreground">
-          We've sent a confirmation email to <b>{f.email}</b>. Click the link inside to finish creating your account.
+          We've sent a confirmation email to <b>{f.email}</b>. Click the link inside to finish creating your account. Your account stays inactive until then.
         </p>
       </>
     );
+  }
+
+  if (mfa) {
+    return (
+      <>
+        <PageHeader eyebrow="Account security" title="Enter your authenticator code">
+          Your password was accepted. Enter the six-digit code from your authenticator app to finish signing in.
+        </PageHeader>
+        <form onSubmit={verifyMfa} className="mx-auto max-w-md space-y-4 px-4">
+          <div>
+            <Label htmlFor="mfa-code">Six-digit code</Label>
+            <Input id="mfa-code" autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={mfaCode} onChange={(event) => setMfaCode(event.target.value.replace(/\D/g, ""))} />
+          </div>
+          <Button type="submit" className="w-full" disabled={busy}>Verify and sign in</Button>
+          <Button type="button" variant="ghost" className="w-full" onClick={cancelMfa}>Cancel sign-in</Button>
+        </form>
+      </>
+    );
+  }
 
   return (
     <>
@@ -117,7 +191,7 @@ function AuthPage() {
         <button
           type="button"
           onClick={google}
-          className="flex h-10 w-full items-center justify-center gap-[10px] rounded-md border border-[#747775] bg-[#FFFFFF] px-3 text-sm font-medium text-[#1F1F1F]"
+          className="flex h-10 w-full items-center justify-center gap-[10px] rounded-md border border-input bg-card px-3 text-sm font-medium text-card-foreground"
         >
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.730-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.770 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
           Continue with Google
@@ -127,13 +201,13 @@ function AuthPage() {
           {mode === "up" && (
             <>
               <div><Label>Full name</Label><Input required maxLength={100} value={f.name} onChange={set("name")} /></div>
-              <div><Label>Phone</Label><Input type="tel" required maxLength={30} value={f.phone} onChange={set("phone")} /></div>
+              <div><Label>Phone (optional)</Label><Input type="tel" maxLength={30} value={f.phone} onChange={set("phone")} /></div>
               <div><Label>Street address</Label><Input required maxLength={300} value={f.address} onChange={set("address")} /></div>
               <div><Label>Postcode</Label><Input required maxLength={10} value={f.postcode} onChange={set("postcode")} /></div>
             </>
           )}
           <div><Label>Email</Label><Input type="email" required value={f.email} onChange={set("email")} /></div>
-          <div><Label>Password</Label><Input type="password" required minLength={6} value={f.password} onChange={set("password")} />{mode === "up" && <PasswordMeter value={f.password} />}</div>
+          <div><Label>Password</Label><Input type="password" required minLength={mode === "up" ? 16 : 6} autoComplete={mode === "up" ? "new-password" : "current-password"} value={f.password} onChange={set("password")} />{mode === "up" && <PasswordMeter value={f.password} />}</div>
           {mode === "in" && <button type="button" onClick={forgot} className="text-sm text-primary underline">Forgot password? Email me a reset link</button>}
           <Button type="submit" className="w-full" disabled={busy}>{mode === "in" ? "Sign in" : "Create account"}</Button>
         </form>

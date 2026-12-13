@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BasketRouteImport } from './routes/basket'
@@ -20,6 +21,7 @@ import { Route as CustomOrdersRouteImport } from './routes/custom-orders'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as ComponentsIndexRouteImport } from './routes/components.index'
 import { Route as ComponentsIdRouteImport } from './routes/components.$id'
 import { Route as PrebuiltIndexRouteImport } from './routes/prebuilt.index'
@@ -28,6 +30,10 @@ import { Route as PrebuiltIdRouteImport } from './routes/prebuilt.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -80,6 +86,11 @@ const ReviewsRoute = ReviewsRouteImport.update({
   path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
   id: '/components/',
   path: '/components/',
@@ -113,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/faqs': typeof FaqsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/components/$id': typeof ComponentsIdRoute
   '/prebuilt/$id': typeof PrebuiltIdRoute
   '/components/': typeof ComponentsIndexRoute
@@ -130,6 +142,7 @@ export interface FileRoutesByTo {
   '/faqs': typeof FaqsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/components/$id': typeof ComponentsIdRoute
   '/prebuilt/$id': typeof PrebuiltIdRoute
   '/components': typeof ComponentsIndexRoute
@@ -138,6 +151,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/basket': typeof BasketRoute
@@ -148,6 +162,7 @@ export interface FileRoutesById {
   '/faqs': typeof FaqsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/components/$id': typeof ComponentsIdRoute
   '/prebuilt/$id': typeof PrebuiltIdRoute
   '/components/': typeof ComponentsIndexRoute
@@ -167,6 +182,7 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/reset-password'
     | '/reviews'
+    | '/account'
     | '/components/$id'
     | '/prebuilt/$id'
     | '/components/'
@@ -184,6 +200,7 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/reset-password'
     | '/reviews'
+    | '/account'
     | '/components/$id'
     | '/prebuilt/$id'
     | '/components'
@@ -191,6 +208,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/auth'
     | '/basket'
@@ -201,6 +219,7 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/reset-password'
     | '/reviews'
+    | '/_authenticated/account'
     | '/components/$id'
     | '/prebuilt/$id'
     | '/components/'
@@ -209,6 +228,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   BasketRoute: typeof BasketRoute
@@ -232,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -304,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/components/': {
       id: '/components/'
       path: '/components'
@@ -335,8 +369,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   BasketRoute: BasketRoute,
