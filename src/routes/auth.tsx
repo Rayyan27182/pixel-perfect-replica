@@ -9,7 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { PasswordMeter } from "@/components/site/PasswordMeter";
 import { passwordStrength } from "@/lib/password-strength";
-import { EMAIL_RE, POSTCODE_RE, emailDomainExists, isValidUkPhone, postcodeExists } from "@/lib/signup-validation";
+import { EMAIL_RE, emailDomainExists, isValidUkPhone } from "@/lib/signup-validation";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -33,7 +33,7 @@ function AuthPage() {
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [mfa, setMfa] = useState<{ factorId: string; challengeId: string } | null>(null);
   const [mfaCode, setMfaCode] = useState("");
-  const [f, setF] = useState({ name: "", email: "", password: "", phone: "", address: "", postcode: "" });
+  const [f, setF] = useState({ email: "", password: "", phone: "" });
   const set = (key: keyof typeof f) => (event: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [key]: event.target.value });
 
   const finishSignIn = async () => {
@@ -50,17 +50,13 @@ function AuthPage() {
     if (mode === "up") {
       if (!passwordStrength(f.password).ok) return fail("Please meet every password requirement below.");
       if (f.phone.trim() && !isValidUkPhone(f.phone)) return fail("Use a valid UK phone number, or leave the optional phone field empty.");
-      if (f.address.trim().length < 5) return fail("Please enter your street address.");
-      if (!POSTCODE_RE.test(f.postcode.trim())) return fail("Please enter a valid UK postcode.");
-      const [emailOk, postcodeOk] = await Promise.all([emailDomainExists(email), postcodeExists(f.postcode)]);
-      if (!emailOk) return fail("That email address doesn't exist — its domain can't receive mail.");
-      if (!postcodeOk) return fail("That postcode doesn't exist. Please check your address.");
+      if (!(await emailDomainExists(email))) return fail("That email address doesn't exist — its domain can't receive mail.");
       const { data, error } = await supabase.auth.signUp({
         email,
         password: f.password,
         options: {
           emailRedirectTo: window.location.origin,
-          data: { full_name: f.name.trim(), phone: f.phone.trim() || null, address: `${f.address.trim()}, ${f.postcode.trim().toUpperCase()}` },
+          data: { phone: f.phone.trim() || null },
         },
       });
       setBusy(false);
@@ -199,12 +195,7 @@ function AuthPage() {
         <p className="my-6 text-center text-xs text-muted-foreground">or with email</p>
         <form onSubmit={submit} className="space-y-4">
           {mode === "up" && (
-            <>
-              <div><Label>Full name</Label><Input required maxLength={100} value={f.name} onChange={set("name")} /></div>
-              <div><Label>Phone (optional)</Label><Input type="tel" maxLength={30} value={f.phone} onChange={set("phone")} /></div>
-              <div><Label>Street address</Label><Input required maxLength={300} value={f.address} onChange={set("address")} /></div>
-              <div><Label>Postcode</Label><Input required maxLength={10} value={f.postcode} onChange={set("postcode")} /></div>
-            </>
+            <div><Label>Phone (optional)</Label><Input type="tel" maxLength={30} value={f.phone} onChange={set("phone")} /></div>
           )}
           <div><Label>Email</Label><Input type="email" required value={f.email} onChange={set("email")} /></div>
           <div><Label>Password</Label><Input type="password" required minLength={mode === "up" ? 16 : 6} autoComplete={mode === "up" ? "new-password" : "current-password"} value={f.password} onChange={set("password")} />{mode === "up" && <PasswordMeter value={f.password} />}</div>

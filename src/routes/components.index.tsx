@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHeader } from "@/components/site/Layout";
 import { componentCategories, components, gbp } from "@/lib/data";
+import { partImage } from "@/lib/part-images";
 
 export const Route = createFileRoute("/components/")({
   head: () => ({
@@ -36,6 +37,7 @@ function Components() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((c) => (
             <Link key={c.id} to="/components/$id" params={{ id: c.id }} className="rounded-2xl border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40">
+              <img src={partImage(c.category)} alt={c.name} loading="lazy" width={400} height={400} className="mb-4 aspect-square w-full rounded-xl object-cover" />
               <p className="text-xs text-primary">{c.sub}</p>
               <h3 className="mt-2 font-semibold">{c.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{c.specs.slice(0, 2).join(" · ")}</p>

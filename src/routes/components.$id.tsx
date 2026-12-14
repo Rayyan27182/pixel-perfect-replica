@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useBasket } from "@/lib/basket";
 import { components, gbp } from "@/lib/data";
 import { PRICE_CHECKED_ON } from "@/lib/market-prices";
+import { partImage } from "@/lib/part-images";
 
 export const Route = createFileRoute("/components/$id")({
   loader: ({ params }) => {
@@ -44,9 +44,7 @@ function ComponentPage() {
       : "Compatible with standard ATX systems. Ask us if unsure.";
   return (
     <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 md:grid-cols-2">
-      <div className="grid aspect-square place-items-center rounded-3xl border bg-card shadow-glow">
-        <Cpu className="h-32 w-32 text-primary" strokeWidth={1} />
-      </div>
+      <img src={partImage(item.category)} alt={item.name} width={1024} height={1024} className="aspect-square w-full rounded-3xl border object-cover" />
       <div className="animate-rise">
         <Link to="/components" className="text-sm text-muted-foreground hover:text-primary">← All components</Link>
         <p className="mt-4 text-sm text-primary">{item.category} · {item.sub}</p>
