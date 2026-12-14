@@ -1,24 +1,36 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
-import { Menu, ShoppingBag, X, Droplets, LogOut, User as UserIcon } from "lucide-react";
+import { ChevronDown, Menu, ShoppingBag, X, Droplets, LogOut, User as UserIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { useBasket } from "@/lib/basket";
 import { BRAND } from "@/lib/data";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-const nav = [
-  { to: "/", label: "Home" },
-  { to: "/prebuilt", label: "Prebuilt PCs" },
-  { to: "/custom-orders", label: "Custom Orders" },
-  { to: "/components", label: "Components" },
-  { to: "/consultation", label: "Setup Consultation" },
-  { to: "/reviews", label: "Reviews" },
-  { to: "/faqs", label: "FAQs" },
-  { to: "/about", label: "About Us" },
-  { to: "/contact", label: "Contact Us" },
-] as const;
+type NavItem = { to: string; label: string; desc: string };
+const groups: { label: string; items: NavItem[] }[] = [
+  { label: "Shop", items: [
+    { to: "/prebuilt", label: "Prebuilt PCs", desc: "Ready-to-ship gaming PCs at every budget" },
+    { to: "/components", label: "Components", desc: "Processors, graphics cards, cases and more" },
+    { to: "/custom-orders", label: "Custom Orders", desc: "A PC built to your exact parts list" },
+    { to: "/basket", label: "Basket", desc: "Review your items and check out" },
+  ] },
+  { label: "Services", items: [
+    { to: "/consultation", label: "Setup Consultation", desc: "Talk to us before you choose a build" },
+    { to: "/custom-orders", label: "Custom Builds", desc: "Hand-assembled and tested in our workshop" },
+    { to: "/prebuilt", label: "Water Cooling Upgrade", desc: "Add 360mm liquid cooling at checkout" },
+    { to: "/contact", label: "Special Orders", desc: "Hard-to-find or bulk hardware" },
+    { to: "/contact", label: "Product Support", desc: "Help with an order or a PC you own" },
+  ] },
+  { label: "Company", items: [
+    { to: "/about", label: "About Us", desc: "Who we are and how we build" },
+    { to: "/reviews", label: "Reviews", desc: "What our customers say" },
+    { to: "/faqs", label: "FAQs", desc: "Delivery, warranty, returns and more" },
+    { to: "/contact", label: "Contact Us", desc: "Get in touch with the team" },
+  ] },
+];
 
 export function Header() {
   const { count } = useBasket();
@@ -41,16 +53,21 @@ export function Header() {
         <Link to="/" className="flex items-center gap-2 font-display text-lg font-medium">
           <Droplets className="h-5 w-5 text-primary" /> {BRAND}
         </Link>
-        <nav className="hidden items-center gap-1 xl:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground"
-            >
-              {n.label}
-            </Link>
+        <nav className="hidden items-center gap-1 lg:flex">
+          <Link to="/" activeOptions={{ exact: true }} className="rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground">Home</Link>
+          {groups.map((g) => (
+            <DropdownMenu key={g.label}>
+              <DropdownMenuTrigger className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted-foreground outline-hidden hover:text-foreground data-[state=open]:bg-secondary data-[state=open]:text-foreground">
+                {g.label} <ChevronDown className="h-3.5 w-3.5" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-80 p-2">
+                {g.items.map((n) => (
+                  <DropdownMenuItem key={n.label} asChild className="cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2.5">
+                    <Link to={n.to}><span className="font-medium">{n.label}</span><span className="text-xs text-muted-foreground">{n.desc}</span></Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -76,17 +93,21 @@ export function Header() {
               </span>
             )}
           </Link>
-          <button className="rounded-full p-2 hover:bg-secondary xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          <button className="rounded-full p-2 hover:bg-secondary lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="flex flex-col border-t px-4 py-3 xl:hidden">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 text-muted-foreground data-[status=active]:text-primary" activeOptions={{ exact: n.to === "/" }}>
-              {n.label}
-            </Link>
+        <nav className="flex flex-col border-t px-4 py-3 lg:hidden">
+          <Link to="/" onClick={() => setOpen(false)} className="py-2 text-muted-foreground">Home</Link>
+          {groups.map((g) => (
+            <div key={g.label} className="py-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary">{g.label}</p>
+              {g.items.map((n) => (
+                <Link key={n.label} to={n.to} onClick={() => setOpen(false)} className="block py-1.5 text-muted-foreground">{n.label}</Link>
+              ))}
+            </div>
           ))}
         </nav>
       )}
