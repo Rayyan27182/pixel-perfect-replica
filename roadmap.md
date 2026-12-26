@@ -4,3 +4,4 @@
 - [ ] Compare UK component listings and revise component and complete-PC prices.
 - [ ] Replace favicon with C and vertically stacked W/S; verify flows and tests.
 - [ ] Add uploaded account-security plan: strict passwords, account settings, authenticator 2FA, and private security history.- [ ] Simplify the website (waiting on which parts the user wants trimmed)
+- [x] Replace the custom web fonts with plain system fonts (Arial/Helvetica).

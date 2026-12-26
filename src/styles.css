@@ -72,8 +72,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-primary-glow: var(--primary-glow);
   --color-success: var(--success);
-  --font-display: "Source Serif 4", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
 :root {
