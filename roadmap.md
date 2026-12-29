@@ -5,3 +5,4 @@
 - [ ] Replace favicon with C and vertically stacked W/S; verify flows and tests.
 - [ ] Add uploaded account-security plan: strict passwords, account settings, authenticator 2FA, and private security history.- [ ] Simplify the website (waiting on which parts the user wants trimmed)
 - [x] Replace the custom web fonts with plain system fonts (Arial/Helvetica).
+- [x] Include actual copies of all 14 CDN-hosted website photos in the GitHub repository.
