@@ -15,14 +15,14 @@ export const Route = createFileRoute("/components/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.item.name} — Clearwater Systems` },
+          { title: `${loaderData.item.name} — KAZ Systems and Services` },
           { name: "description", content: `${loaderData.item.name}: ${loaderData.item.specs.join(", ")}.` },
           { property: "og:title", content: loaderData.item.name },
           { property: "og:description", content: loaderData.item.specs.join(", ") },
           { property: "og:type", content: "product" },
           { name: "twitter:card", content: "summary" },
         ]
-      : [{ title: "Part not found — Clearwater Systems" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Part not found — KAZ Systems and Services" }, { name: "robots", content: "noindex" }],
   }),
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">

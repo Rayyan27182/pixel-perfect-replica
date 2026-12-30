@@ -11,9 +11,9 @@ import { consultationPrice } from "@/lib/pricing";
 export const Route = createFileRoute("/consultation")({
   head: () => ({
     meta: [
-      { title: "Gaming Setup Consultation & Home Visits — Clearwater Systems" },
+      { title: "Gaming Setup Consultation & Home Visits — KAZ Systems and Services" },
       { name: "description", content: "A specialist visits your home to design your ultimate gaming room. £100 including standard travel, £0.50 per extra mile." },
-      { property: "og:title", content: "Gaming Setup Consultation — Clearwater Systems" },
+      { property: "og:title", content: "Gaming Setup Consultation — KAZ Systems and Services" },
       { property: "og:description", content: "Expert home visits and a complete setup blueprint." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

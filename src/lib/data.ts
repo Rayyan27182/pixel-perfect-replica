@@ -5,7 +5,7 @@ import pcEnthusiast from "@/assets/realistic-pc-enthusiast-air.jpg.asset.json";
 import pcWater from "@/assets/realistic-custom-loop.jpg.asset.json";
 import { componentPricing, completePcPrice, type PriceBasis } from "@/lib/market-prices";
 
-export const BRAND = "Clearwater Systems";
+export const BRAND = "KAZ Systems and Services";
 
 export type Tier = "Entry Level" | "Mid Range" | "High End" | "Enthusiast";
 

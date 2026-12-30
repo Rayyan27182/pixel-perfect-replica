@@ -11,9 +11,9 @@ import { reviews as seed } from "@/lib/data";
 export const Route = createFileRoute("/reviews")({
   head: () => ({
     meta: [
-      { title: "Customer Reviews — Clearwater Systems" },
+      { title: "Customer Reviews — KAZ Systems and Services" },
       { name: "description", content: "Verified reviews of our gaming PCs, components, setup consultations and installations." },
-      { property: "og:title", content: "Customer Reviews — Clearwater Systems" },
+      { property: "og:title", content: "Customer Reviews — KAZ Systems and Services" },
       { property: "og:description", content: "Real, verified customer reviews." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

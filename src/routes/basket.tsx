@@ -8,9 +8,9 @@ import { gbp } from "@/lib/data";
 export const Route = createFileRoute("/basket")({
   head: () => ({
     meta: [
-      { title: "Your Basket — Clearwater Systems" },
+      { title: "Your Basket — KAZ Systems and Services" },
       { name: "description", content: "Review the gaming PCs and components in your basket." },
-      { property: "og:title", content: "Your Basket — Clearwater Systems" },
+      { property: "og:title", content: "Your Basket — KAZ Systems and Services" },
       { property: "og:description", content: "Review your basket." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

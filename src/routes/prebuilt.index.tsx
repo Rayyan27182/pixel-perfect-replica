@@ -7,9 +7,9 @@ import { pcs, tiers, type Tier } from "@/lib/data";
 export const Route = createFileRoute("/prebuilt/")({
   head: () => ({
     meta: [
-      { title: "Prebuilt Gaming PCs — Clearwater Systems" },
+      { title: "Prebuilt Gaming PCs — KAZ Systems and Services" },
       { name: "description", content: "Browse 20 hand-picked gaming PCs from entry level to enthusiast, priced at real market rates." },
-      { property: "og:title", content: "Prebuilt Gaming PCs — Clearwater Systems" },
+      { property: "og:title", content: "Prebuilt Gaming PCs — KAZ Systems and Services" },
       { property: "og:description", content: "20 gaming PCs across every budget, ready to buy." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

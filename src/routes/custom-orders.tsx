@@ -5,9 +5,9 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 export const Route = createFileRoute("/custom-orders")({
   head: () => ({
     meta: [
-      { title: "Custom Gaming PC Orders — Clearwater Systems" },
+      { title: "Custom Gaming PC Orders — KAZ Systems and Services" },
       { name: "description", content: "Tell us your budget and games. A team member will personally recommend a balanced custom gaming PC." },
-      { property: "og:title", content: "Custom Gaming PC Orders — Clearwater Systems" },
+      { property: "og:title", content: "Custom Gaming PC Orders — KAZ Systems and Services" },
       { property: "og:description", content: "A gaming PC built specifically for you, reviewed by a real person." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -17,14 +17,14 @@ export const Route = createFileRoute("/prebuilt/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.pc.name} — Clearwater Systems` },
+          { title: `${loaderData.pc.name} — KAZ Systems and Services` },
           { name: "description", content: `${loaderData.pc.tagline} ${loaderData.pc.specs.cpu}, ${loaderData.pc.specs.gpu}.` },
           { property: "og:title", content: loaderData.pc.name },
           { property: "og:description", content: loaderData.pc.tagline },
           { property: "og:type", content: "product" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
-      : [{ title: "PC not found — Clearwater Systems" }, { name: "robots", content: "noindex" }],
+      : [{ title: "PC not found — KAZ Systems and Services" }, { name: "robots", content: "noindex" }],
   }),
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">

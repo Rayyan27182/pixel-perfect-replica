@@ -9,9 +9,9 @@ import { pcs, reviews } from "@/lib/data";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Clearwater Systems — Honest Custom Gaming PCs" },
+      { title: "KAZ Systems and Services — Honest Custom Gaming PCs" },
       { name: "description", content: "Premium prebuilt and custom gaming PCs with transparent, real-world pricing and personal support." },
-      { property: "og:title", content: "Clearwater Systems — Honest Custom Gaming PCs" },
+      { property: "og:title", content: "KAZ Systems and Services — Honest Custom Gaming PCs" },
       { property: "og:description", content: "Premium gaming PCs, honest pricing, personal service." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

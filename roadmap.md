@@ -6,3 +6,5 @@
 - [ ] Add uploaded account-security plan: strict passwords, account settings, authenticator 2FA, and private security history.- [ ] Simplify the website (waiting on which parts the user wants trimmed)
 - [x] Replace the custom web fonts with plain system fonts (Arial/Helvetica).
 - [x] Include actual copies of all 14 CDN-hosted website photos in the GitHub repository.
+- [x] Rename the site brand to KAZ Systems and Services.
+- [x] Fix email confirmation links, keep Google sign-in available, and add password visibility controls.

@@ -86,10 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Clearwater Systems — Honest Custom Gaming PCs" },
+      { title: "KAZ Systems and Services — Honest Custom Gaming PCs" },
       { name: "description", content: "Premium custom gaming PCs with honest, market-based pricing." },
       
-      { property: "og:title", content: "Clearwater Systems" },
+      { property: "og:title", content: "KAZ Systems and Services" },
       { property: "og:description", content: "Premium custom gaming PCs with honest, market-based pricing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

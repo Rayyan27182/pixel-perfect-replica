@@ -8,10 +8,10 @@ import { readEmailConfirmationAction } from "@/lib/auth-callback";
 export const Route = createFileRoute("/confirm-email")({
   head: () => ({
     meta: [
-      { title: "Confirm your email — Clearwater Systems" },
-      { name: "description", content: "Complete your Clearwater Systems email confirmation." },
-      { property: "og:title", content: "Confirm your email — Clearwater Systems" },
-      { property: "og:description", content: "Complete your Clearwater Systems email confirmation." },
+      { title: "Confirm your email — KAZ Systems and Services" },
+      { name: "description", content: "Complete your KAZ Systems and Services email confirmation." },
+      { property: "og:title", content: "Confirm your email — KAZ Systems and Services" },
+      { property: "og:description", content: "Complete your KAZ Systems and Services email confirmation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

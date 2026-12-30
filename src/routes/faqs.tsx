@@ -6,9 +6,9 @@ import { faqs } from "@/lib/data";
 export const Route = createFileRoute("/faqs")({
   head: () => ({
     meta: [
-      { title: "FAQs — Clearwater Systems" },
+      { title: "FAQs — KAZ Systems and Services" },
       { name: "description", content: "Answers on delivery, warranty, returns, finance, build times, special orders, consultations and installation." },
-      { property: "og:title", content: "FAQs — Clearwater Systems" },
+      { property: "og:title", content: "FAQs — KAZ Systems and Services" },
       { property: "og:description", content: "Common questions, honest answers." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

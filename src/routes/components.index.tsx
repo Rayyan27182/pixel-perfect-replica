@@ -7,9 +7,9 @@ import { partImage } from "@/lib/part-images";
 export const Route = createFileRoute("/components/")({
   head: () => ({
     meta: [
-      { title: "PC Components — Clearwater Systems" },
+      { title: "PC Components — KAZ Systems and Services" },
       { name: "description", content: "Processors, graphics cards, memory, storage, cooling, power supplies, cases and motherboards at current market prices." },
-      { property: "og:title", content: "PC Components — Clearwater Systems" },
+      { property: "og:title", content: "PC Components — KAZ Systems and Services" },
       { property: "og:description", content: "Individual hardware at honest, current prices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

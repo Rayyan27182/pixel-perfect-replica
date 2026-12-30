@@ -6,9 +6,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — Clearwater Systems" },
+      { title: "Contact Us — KAZ Systems and Services" },
       { name: "description", content: "Customer support, product support, workstation special orders and setup consultations." },
-      { property: "og:title", content: "Contact Clearwater Systems" },
+      { property: "og:title", content: "Contact KAZ Systems and Services" },
       { property: "og:description", content: "Talk to a real person about orders, tech support or special orders." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

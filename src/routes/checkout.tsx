@@ -16,9 +16,9 @@ import { coolingOptions, coolingTotal, WATER_COOLING_UPGRADE_PRICE } from "@/lib
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — Clearwater Systems" },
+      { title: "Checkout — KAZ Systems and Services" },
       { name: "description", content: "Enter your details and payment to place your order." },
-      { property: "og:title", content: "Checkout — Clearwater Systems" },
+      { property: "og:title", content: "Checkout — KAZ Systems and Services" },
       { property: "og:description", content: "Complete your order." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

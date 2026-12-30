@@ -8,15 +8,16 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { PasswordMeter } from "@/components/site/PasswordMeter";
+import { PasswordInput } from "@/components/site/PasswordInput";
 import { passwordStrength } from "@/lib/password-strength";
 import { EMAIL_RE, emailDomainExists, isValidUkPhone } from "@/lib/signup-validation";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Clearwater Systems" },
-      { name: "description", content: "Sign in or create your Clearwater Systems account." },
-      { property: "og:title", content: "Sign in — Clearwater Systems" },
+      { title: "Sign in — KAZ Systems and Services" },
+      { name: "description", content: "Sign in or create your KAZ Systems and Services account." },
+      { property: "og:title", content: "Sign in — KAZ Systems and Services" },
       { property: "og:description", content: "Sign in or create your account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -55,7 +56,7 @@ function AuthPage() {
         email,
         password: f.password,
         options: {
-          emailRedirectTo: window.location.origin,
+          emailRedirectTo: `${window.location.origin}/confirm-email`,
           data: { phone: f.phone.trim() || null },
         },
       });
@@ -140,13 +141,13 @@ function AuthPage() {
   };
 
   const resend = async () => {
-    const { error } = await supabase.auth.resend({ type: "signup", email: f.email.trim(), options: { emailRedirectTo: window.location.origin } });
+    const { error } = await supabase.auth.resend({ type: "signup", email: f.email.trim(), options: { emailRedirectTo: `${window.location.origin}/confirm-email` } });
     if (error) toast.error(error.message); else toast.success("Confirmation email sent again — check your inbox and spam.");
   };
 
   const google = async () => {
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
-    if (result.error) { toast.error("Google sign-in failed"); return; }
+    if (result.error) { toast.error(result.error.message); return; }
     if (result.redirected) return;
     await finishSignIn();
   };
@@ -195,10 +196,10 @@ function AuthPage() {
         <p className="my-6 text-center text-xs text-muted-foreground">or with email</p>
         <form onSubmit={submit} className="space-y-4">
           {mode === "up" && (
-            <div><Label>Phone (optional)</Label><Input type="tel" maxLength={30} value={f.phone} onChange={set("phone")} /></div>
+            <div><Label htmlFor="auth-phone">Phone (optional)</Label><Input id="auth-phone" type="tel" maxLength={30} value={f.phone} onChange={set("phone")} /></div>
           )}
-          <div><Label>Email</Label><Input type="email" required value={f.email} onChange={set("email")} /></div>
-          <div><Label>Password</Label><Input type="password" required minLength={mode === "up" ? 16 : 6} autoComplete={mode === "up" ? "new-password" : "current-password"} value={f.password} onChange={set("password")} />{mode === "up" && <PasswordMeter value={f.password} />}</div>
+          <div><Label htmlFor="auth-email">Email</Label><Input id="auth-email" type="email" required value={f.email} onChange={set("email")} /></div>
+          <div><Label htmlFor="auth-password">Password</Label><PasswordInput id="auth-password" required minLength={mode === "up" ? 16 : 6} autoComplete={mode === "up" ? "new-password" : "current-password"} value={f.password} onChange={set("password")} />{mode === "up" && <PasswordMeter value={f.password} />}</div>
           {mode === "in" && <button type="button" onClick={forgot} className="text-sm text-primary underline">Forgot password? Email me a reset link</button>}
           <Button type="submit" className="w-full" disabled={busy}>{mode === "in" ? "Sign in" : "Create account"}</Button>
         </form>

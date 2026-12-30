@@ -5,9 +5,9 @@ import { PageHeader } from "@/components/site/Layout";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Clearwater Systems" },
+      { title: "About Us — KAZ Systems and Services" },
       { name: "description", content: "We're not simply selling PCs. We build systems and gaming environments around honesty, transparency and customer experience." },
-      { property: "og:title", content: "About Clearwater Systems" },
+      { property: "og:title", content: "About KAZ Systems and Services" },
       { property: "og:description", content: "Honesty, transparency and customer experience." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,7 +29,7 @@ function About() {
         We help customers create systems and gaming environments that genuinely suit their needs.
       </PageHeader>
       <div className="mx-auto max-w-7xl px-4">
-        <img src={hero.url} alt="Clearwater Systems air-cooled gaming PC in a black mesh case" loading="lazy" width={1792} height={1008} className="h-80 w-full rounded-3xl border object-cover object-right" />
+        <img src={hero.url} alt="KAZ Systems and Services air-cooled gaming PC in a black mesh case" loading="lazy" width={1792} height={1008} className="h-80 w-full rounded-3xl border object-cover object-right" />
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {values.map((v, i) => (
             <div key={v.t} className="rounded-2xl border bg-card p-8">

@@ -4,6 +4,7 @@ import { KeyRound, Mail, Phone, ShieldCheck, Smartphone, LogOut, Save } from "lu
 import { toast } from "sonner";
 import { PageHeader } from "@/components/site/Layout";
 import { PasswordMeter } from "@/components/site/PasswordMeter";
+import { PasswordInput } from "@/components/site/PasswordInput";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,9 +23,9 @@ import {
 export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
     meta: [
-      { title: "Account settings — Clearwater Systems" },
-      { name: "description", content: "Manage your Clearwater Systems sign-in, contact details and account security." },
-      { property: "og:title", content: "Account settings — Clearwater Systems" },
+      { title: "Account settings — KAZ Systems and Services" },
+      { name: "description", content: "Manage your KAZ Systems and Services sign-in, contact details and account security." },
+      { property: "og:title", content: "Account settings — KAZ Systems and Services" },
       { property: "og:description", content: "Manage your account details and security settings." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -185,7 +186,7 @@ function AccountPage() {
     setBusy("enrol");
     const { data, error } = await supabase.auth.mfa.enroll({
       factorType: "totp",
-      friendlyName: "Clearwater Systems",
+      friendlyName: "KAZ Systems and Services",
     });
     setBusy("");
     if (error) {
@@ -308,9 +309,9 @@ function AccountPage() {
           </CardHeader>
           <CardContent>
             <form onSubmit={changePassword} className="space-y-4">
-              <div><Label htmlFor="current-password">Current password</Label><Input id="current-password" type="password" required autoComplete="current-password" value={passwords.current} onChange={(event) => setPasswords({ ...passwords, current: event.target.value })} /></div>
-              <div><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" required minLength={16} autoComplete="new-password" value={passwords.next} onChange={(event) => setPasswords({ ...passwords, next: event.target.value })} /><PasswordMeter value={passwords.next} /></div>
-              <div><Label htmlFor="confirm-new-password">Confirm new password</Label><Input id="confirm-new-password" type="password" required minLength={16} autoComplete="new-password" value={passwords.confirm} onChange={(event) => setPasswords({ ...passwords, confirm: event.target.value })} /></div>
+              <div><Label htmlFor="current-password">Current password</Label><PasswordInput id="current-password" required autoComplete="current-password" value={passwords.current} onChange={(event) => setPasswords({ ...passwords, current: event.target.value })} /></div>
+              <div><Label htmlFor="new-password">New password</Label><PasswordInput id="new-password" required minLength={16} autoComplete="new-password" value={passwords.next} onChange={(event) => setPasswords({ ...passwords, next: event.target.value })} /><PasswordMeter value={passwords.next} /></div>
+              <div><Label htmlFor="confirm-new-password">Confirm new password</Label><PasswordInput id="confirm-new-password" required minLength={16} autoComplete="new-password" value={passwords.confirm} onChange={(event) => setPasswords({ ...passwords, confirm: event.target.value })} /></div>
               <Button type="submit" disabled={busy === "password"}>Change password securely</Button>
             </form>
           </CardContent>
